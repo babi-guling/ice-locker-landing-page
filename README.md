@@ -10,7 +10,7 @@ Plain HTML, CSS and JavaScript with no build step and no external dependencies: 
 
 - `index.html` holds the markup for every section.
 - `styles.css` holds the styles. Sizes follow the Figma frame, with breakpoints at 1320, 1215, 1179, 1023, 767 and 599 px for smaller screens.
-- `app.js` does two jobs. It scales the fixed-size illustrations to fit narrow screens. It also drives the multiplier chart: the slider, the bar and period clicks, and the keyboard through the range input.
+- `app.js` does three jobs. It scales the fixed-size illustrations to fit narrow screens. It moves the Melting illustration with the mouse. It also drives the multiplier chart: the slider, the bar and period clicks, and the keyboard through the range input.
 - `assets/img/` holds the images and icons exported from Figma.
 
 The text uses Roboto when it is installed on the visitor's device and otherwise falls back to the system sans-serif font. The header uses Helvetica, as in the design.
@@ -38,4 +38,9 @@ Then open http://localhost:8000.
   - Multiplier = 1 + 3 × years. The formula gives all four design values (1.75×, 4×, 7×, 10×), but it is not confirmed against the protocol.
   - The partial fill interpolates between the four design heights. Filled bars use opacity 0.2 + 0.2 × years, which matches the design.
   - When the slider reaches 3 years, the 10× value jumps and a few sparkles flash around it. This effect is not in the design. It is turned off for visitors whose system asks for reduced motion.
+- **Melting motion.** The Melting illustration moves, which is not in the design. The layers are tagged with `data-group` in `index.html`.
+  - With a mouse, the layers shift towards the cursor by depth, and all glass parts move together.
+  - Moving the mouse over the block also adds bubbles to the drink: one per 36 px of mouse travel, up to 40 at once. They rise straight up inside the glass and pop at the surface.
+  - The cubes, bubbles, lemon, surface and pattern run gentle loops while the illustration is on screen.
+  - Both are turned off for visitors whose system asks for reduced motion.
 - **Layout below 1774 px.** The design covers desktop only, so the tablet and mobile layouts are an adaptation.

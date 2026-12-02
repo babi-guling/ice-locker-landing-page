@@ -35,6 +35,130 @@
   }
   fitAll();
 
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const clamp = (value) => Math.max(-1, Math.min(1, value));
+
+  // Melting illustration (not in the design): with a mouse, the layers shift towards the cursor by depth,
+  // so the background moves the other way and the cubes, bubbles and lemon move a little more than the glass.
+  // The idle loops are in styles.css; they run only while the illustration is on screen.
+
+  const melting = document.querySelector(".melting");
+  const meltingArt = melting && melting.querySelector(".melting__art");
+
+  if (meltingArt) {
+    // Shift at full deflection, px. All glass parts share one value so the glass never comes apart.
+    // Fizz bubbles move with the glass so they stay inside it.
+    const DEPTH = { back: -8, glass: 10, fizz: 10, ripple: 10, straw: 12, sign: 13, lemon: 14, cube: 16, bubble: 22 };
+    const PATTERN_DRIFT = -10; // the snowflake pattern also drifts inside the blue shape
+
+    // Fizz: the more the mouse moves over the block, the more bubbles rise in the drink.
+    // The layer sits right above the design's own bubbles, below the rim, straw and lemon.
+    const fizz = document.createElement("div");
+    fizz.className = "melt-fizz";
+    fizz.dataset.group = "fizz";
+    const designBubbles = meltingArt.querySelectorAll('[data-group="bubble"]');
+    designBubbles[designBubbles.length - 1].after(fizz);
+
+    const layers = [...meltingArt.querySelectorAll("[data-group]")];
+    const pattern = meltingArt.querySelector(".melt-pattern > img");
+    const target = { x: 0, y: 0 };
+    const now = { x: 0, y: 0 };
+    let frame = 0;
+    let last = 0;
+
+    const render = (time) => {
+      // Ease 8% of the way per 60 Hz frame, scaled by real elapsed time so any refresh rate feels the same.
+      const elapsed = last ? Math.min(time - last, 100) : 1000 / 60;
+      last = time;
+      const ease = 1 - Math.pow(0.92, elapsed / (1000 / 60));
+      now.x += (target.x - now.x) * ease;
+      now.y += (target.y - now.y) * ease;
+      layers.forEach((layer) => {
+        const depth = DEPTH[layer.dataset.group] || 0;
+        layer.style.translate = `${(now.x * depth).toFixed(2)}px ${(now.y * depth * 0.6).toFixed(2)}px`;
+      });
+      if (pattern) {
+        pattern.style.translate = `${(now.x * PATTERN_DRIFT).toFixed(2)}px ${(now.y * PATTERN_DRIFT * 0.6).toFixed(2)}px`;
+      }
+      const settled = Math.abs(target.x - now.x) < 0.001 && Math.abs(target.y - now.y) < 0.001;
+      frame = settled ? 0 : requestAnimationFrame(render);
+      if (settled) last = 0;
+    };
+    const follow = () => {
+      if (!frame) frame = requestAnimationFrame(render);
+    };
+
+    // The drink on the 608 × 634 stage. The glass is tilted 15°, but the surface stays level.
+    // The walls come from the inner glass outline (melt-glass-inner.svg): x of each wall at height y.
+    const SURFACE = 263;
+    const leftWall = (y) => 151 + (43 * (441 - y)) / 280;
+    const rightWall = (y) => 325 + (105 * (487 - y)) / 257;
+    const FIZZ_STEP = 36; // px of mouse travel per bubble
+    const FIZZ_LIMIT = 40; // bubbles on screen at once
+    const random = (min, max) => min + Math.random() * (max - min);
+    let travel = 0;
+    let lastPoint = null;
+
+    function bubbleUp() {
+      // Bubbles rise straight up, and the walls lean right, so the start must clear the left wall at the surface.
+      const y = random(300, 470);
+      const x = random(leftWall(SURFACE) + 12, rightWall(y) - 12);
+      const size = random(3, 10);
+      const rise = y - SURFACE;
+      const sway = random(-4, 4);
+      const bubble = document.createElement("span");
+      bubble.className = "melt-fizz__bubble";
+      bubble.style.cssText = `left:${x}px;top:${y}px;width:${size}px;height:${size}px;margin:${-size / 2}px 0 0 ${-size / 2}px`;
+      fizz.appendChild(bubble);
+      bubble
+        .animate(
+          [
+            { transform: "translate(0, 0) scale(0.4)", opacity: 0 },
+            { transform: `translate(${sway}px, ${-rise * 0.3}px) scale(1)`, opacity: 1, offset: 0.25 },
+            { transform: `translate(${-sway}px, ${-rise * 0.7}px) scale(1)`, opacity: 1, offset: 0.7 },
+            { transform: `translate(0, ${-rise}px) scale(1.4)`, opacity: 0 },
+          ],
+          { duration: Math.max(900, (rise / random(80, 130)) * 1000), easing: "ease-in" },
+        )
+        .finished.then(
+          () => bubble.remove(),
+          () => bubble.remove(),
+        );
+    }
+
+    melting.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse" || reducedMotion.matches) return;
+      const art = meltingArt.getBoundingClientRect();
+      const area = melting.getBoundingClientRect();
+      target.x = clamp((event.clientX - (art.left + art.width / 2)) / (area.width / 2));
+      target.y = clamp((event.clientY - (art.top + art.height / 2)) / (area.height / 2));
+      follow();
+
+      if (lastPoint && typeof fizz.animate === "function") {
+        const moved = Math.hypot(event.clientX - lastPoint.x, event.clientY - lastPoint.y);
+        travel = Math.min(travel + moved, FIZZ_STEP * 3);
+        while (travel >= FIZZ_STEP && fizz.childElementCount < FIZZ_LIMIT) {
+          travel -= FIZZ_STEP;
+          bubbleUp();
+        }
+      }
+      lastPoint = { x: event.clientX, y: event.clientY };
+    });
+    melting.addEventListener("pointerleave", () => {
+      target.x = 0;
+      target.y = 0;
+      lastPoint = null;
+      travel = 0;
+      follow();
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => meltingArt.classList.toggle("is-live", entry.isIntersecting)).observe(meltingArt);
+    } else {
+      meltingArt.classList.add("is-live");
+    }
+  }
+
   // Multiplier chart: four bars as in the design. The slider moves by month from 3 months to 3 years,
   // and the bar after the selected period fills up to the current value.
 
@@ -94,8 +218,6 @@
   const input = chart.querySelector(".slider__input");
   const fx = chart.querySelector(".chart__fx");
   const maxValue = chart.querySelector('.bar[data-months="36"] .bar__value');
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
   // Sparkles around the 10× value: offset from its centre in px, and relative size.
   const SPARKLES = [
     [-38, -14, 1],
