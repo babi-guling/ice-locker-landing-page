@@ -414,9 +414,14 @@ summary:focus-visible {
   white-space: nowrap;
 }
 
+/*
+  Roboto glyphs have overlapping contours, so a plain text stroke draws lines inside the letters.
+  The stroke is painted under a fill in the background colour: only its outer half (2px) stays visible.
+*/
 .hero__title-outline {
-  color: transparent;
-  -webkit-text-stroke: 2px #1213bc;
+  color: #fff;
+  -webkit-text-stroke: 4px #1213bc;
+  paint-order: stroke fill;
 }
 
 .hero__title-solid {
@@ -590,19 +595,14 @@ summary:focus-visible {
 .stats {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
+  gap: 40px;
 }
 
 .stat {
   position: relative;
-  flex: none;
-  width: 366px;
-  max-width: 100%;
+  flex: 1 1 0;
+  min-width: 0;
   height: 218px;
-}
-
-.stat--narrow {
-  width: 364px;
 }
 
 .stat__bg {
@@ -616,13 +616,13 @@ summary:focus-visible {
 .stat__icon {
   position: absolute;
   top: 36px;
-  left: 39px;
+  left: 40px;
   width: 50px;
   height: 50px;
 }
 
 .stat__icon--ice {
-  left: 41px;
+  left: 42px;
   width: 46px;
   height: 50.6px;
 }
@@ -630,7 +630,7 @@ summary:focus-visible {
 .stat__icons {
   position: absolute;
   top: 36px;
-  left: 39px;
+  left: 40px;
   width: 84.45px;
   height: 50px;
 }
@@ -655,8 +655,8 @@ summary:focus-visible {
 .stat__value,
 .stat__label {
   position: absolute;
-  left: 39px;
-  width: 276px;
+  right: 40px;
+  left: 40px;
   margin: 0;
 }
 
@@ -876,7 +876,7 @@ summary:focus-visible {
 
 .tokens {
   display: flex;
-  gap: 24px;
+  gap: 40px;
   height: 418px;
   margin-top: 56px;
 }
@@ -1031,7 +1031,11 @@ summary:focus-visible {
   color: var(--ink);
 }
 
-/* Chart: tick centres sit at 62, 199, 331 and 463 px of the 529 px chart */
+/*
+  Chart: four bars at the design positions, 62, 199, 331 and 463 px of the 529 px chart.
+  Each bar, tick and period label gets its centre as --pos; the slider position is --x on the chart.
+  The bar after the selected period fills up to the current value (.is-partial).
+*/
 
 .chart {
   --x: 37.6181%;
@@ -1042,18 +1046,20 @@ summary:focus-visible {
 }
 
 .chart__bars {
-  display: flex;
-  align-items: flex-end;
+  position: relative;
   height: 391px;
 }
 
 .bar {
+  position: absolute;
+  bottom: 0;
+  left: var(--pos);
   display: flex;
-  flex: 1 1 0;
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  min-width: 0;
+  width: 13.6106%;
+  transform: translateX(-50%);
   cursor: pointer;
 }
 
@@ -1074,45 +1080,64 @@ summary:focus-visible {
   transition: color 0.2s ease;
 }
 
-.bar__fill {
-  flex: 1 1 0;
-  width: 72px;
-  max-width: 100%;
-  min-height: 1px;
+.bar.is-selected .bar__value {
+  color: var(--blue);
+}
+
+.bar__tube {
+  position: relative;
+  display: block;
+  width: 100%;
   border-radius: 12px;
-  background: var(--bar);
-  transition: background-color 0.2s ease, border-radius 0.2s ease;
+  background: rgba(46, 48, 240, 0.07);
+  transition: background-color 0.2s ease;
 }
 
-.bar[data-index="0"] {
-  --bar: rgba(46, 48, 240, 0.25);
+.bar:hover .bar__tube {
+  background: rgba(46, 48, 240, 0.12);
 }
 
-.bar[data-index="1"] {
-  --bar: rgba(46, 48, 240, 0.4);
+.bar__fill {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 12px;
+  background: var(--blue);
+  transition: height 0.2s ease, background-color 0.2s ease;
 }
 
-.bar[data-index="2"] {
-  --bar: rgba(46, 48, 240, 0.6);
+.bar.is-full .bar__fill {
+  background: rgba(46, 48, 240, var(--a));
 }
 
-.bar[data-index="3"] {
-  --bar: rgba(46, 48, 240, 0.8);
-}
-
-.bar.is-selected .bar__fill {
-  border-radius: 16px;
+.bar.is-full.is-selected .bar__fill {
   background: var(--blue);
 }
 
-.bar.is-selected .bar__value {
-  color: var(--blue);
+.bar__live {
+  position: absolute;
+  left: 50%;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  white-space: nowrap;
+  visibility: hidden;
+  transform: translateX(-50%);
+  transition: bottom 0.2s ease;
+}
+
+.bar.is-partial .bar__live {
+  visibility: visible;
 }
 
 .slider {
   position: relative;
   height: 45px;
   margin-top: 26px;
+  cursor: pointer;
+  touch-action: none;
 }
 
 .slider__track,
@@ -1120,7 +1145,7 @@ summary:focus-visible {
   position: absolute;
   height: 3px;
   border-radius: 2px;
-  transition: left 0.25s ease, width 0.25s ease;
+  transition: left 0.2s ease, width 0.2s ease;
 }
 
 .slider__track {
@@ -1140,25 +1165,10 @@ summary:focus-visible {
 .slider__tick {
   position: absolute;
   top: 6px;
+  left: var(--pos);
   width: 8px;
   height: 8px;
   margin-left: -4px;
-}
-
-.slider__tick[data-index="0"] {
-  left: 11.7202%;
-}
-
-.slider__tick[data-index="1"] {
-  left: 37.6181%;
-}
-
-.slider__tick[data-index="2"] {
-  left: 62.5709%;
-}
-
-.slider__tick[data-index="3"] {
-  left: 87.5236%;
 }
 
 .slider__knob {
@@ -1172,7 +1182,7 @@ summary:focus-visible {
   height: 19.799px;
   margin-left: -9.9px;
   pointer-events: none;
-  transition: left 0.25s ease;
+  transition: left 0.2s ease;
 }
 
 .slider__knob span {
@@ -1202,9 +1212,10 @@ summary:focus-visible {
   white-space: nowrap;
   transform: translateX(-50%);
   pointer-events: none;
-  transition: left 0.25s ease;
+  transition: left 0.2s ease;
 }
 
+/* Kept for keyboard and screen readers; pointer dragging is handled in app.js to follow the uneven design scale */
 .slider__input {
   position: absolute;
   top: -8px;
@@ -1213,24 +1224,58 @@ summary:focus-visible {
   height: 36px;
   margin: 0;
   opacity: 0;
-  cursor: pointer;
+  pointer-events: none;
+}
+
+/* Reaching 3 years: the 10× value jumps and a few sparkles flash around it (app.js adds them). */
+.chart.is-celebrating .bar[data-months="36"] .bar__value {
+  animation: max-jump 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes max-jump {
+  40% {
+    transform: translateY(-10px) scale(1.25);
+  }
+}
+
+.chart__fx {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.chart__sparkle {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  background: var(--blue);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.chart__sparkle--violet {
+  background: var(--violet);
 }
 
 .chart__periods {
-  display: flex;
+  position: relative;
+  height: 20px;
   margin-top: 8px;
 }
 
 .chart__periods button {
-  flex: 1 1 0;
-  min-width: 0;
+  position: absolute;
+  top: 0;
+  left: var(--pos);
   padding: 0;
   border: 0;
   background: none;
   color: var(--muted);
   font-size: 14px;
   line-height: 20px;
-  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
   cursor: pointer;
 }
 
@@ -1278,11 +1323,17 @@ summary:focus-visible {
 }
 
 .stage .stage__hint {
+  display: flex;
+  gap: 8px;
   margin-top: auto;
   color: var(--violet);
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
+}
+
+.stage__hint span:first-child {
+  flex: none;
 }
 
 .tag {
@@ -1358,6 +1409,7 @@ summary:focus-visible {
 .melting__art {
   width: 608px;
   height: 634px;
+  margin-left: -6px;
   overflow: clip;
 }
 
@@ -1389,7 +1441,7 @@ summary:focus-visible {
 
 .melting__text {
   display: flex;
-  flex: 0 1 546px;
+  flex: 0 1 578px;
   flex-direction: column;
   gap: 32px;
   min-width: 0;
@@ -1506,7 +1558,7 @@ summary:focus-visible {
 
 .unlocking__cards {
   display: flex;
-  gap: 24px;
+  gap: 60px;
   height: 785px;
   margin-top: 56px;
 }
@@ -1694,14 +1746,15 @@ summary:focus-visible {
 }
 
 .faq__item {
-  padding: 24px 0;
   border-bottom: 1px solid rgba(35, 2, 77, 0.1);
 }
 
+/* The question carries the row's padding, so the whole row between the dividers is clickable. */
 .faq__item summary {
   display: flex;
   align-items: center;
   gap: 24px;
+  padding: 24px 0;
   font-size: 20px;
   font-weight: 700;
   line-height: 28px;
@@ -1709,10 +1762,15 @@ summary:focus-visible {
   cursor: pointer;
 }
 
+.faq__item[open] summary {
+  padding-bottom: 12px;
+}
+
 .faq__item summary::-webkit-details-marker {
   display: none;
 }
 
+/* chevron-up.svg in the design is this icon turned over, so the arrow turns instead of swapping. */
 .faq__item summary::after {
   content: "";
   flex: none;
@@ -1720,14 +1778,16 @@ summary:focus-visible {
   height: 16px;
   margin-left: auto;
   background: url("./assets/img/chevron-down.svg") center / 16px 16px no-repeat;
+  transition: transform 0.3s ease;
 }
 
 .faq__item[open] summary::after {
-  background-image: url("./assets/img/chevron-up.svg");
+  transform: rotate(180deg);
 }
 
 .faq__item p {
-  margin: 12px 0 0;
+  margin: 0;
+  padding-bottom: 24px;
   color: var(--text);
   font-size: 18px;
   line-height: 32px;
@@ -1735,6 +1795,41 @@ summary:focus-visible {
 
 .faq__item .faq__todo {
   opacity: 0.6;
+}
+
+/* The answer fades and slides in when it opens. */
+.faq__item[open] p {
+  animation: faq-answer 0.3s ease-out;
+}
+
+@keyframes faq-answer {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* Where the browser can animate to height: auto, the row also grows and shrinks smoothly. */
+@supports (interpolate-size: allow-keywords) and selector(::details-content) {
+  .faq__list {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq__item summary {
+    transition: padding-bottom 0.3s ease;
+  }
+
+  .faq__item::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.3s ease,
+      content-visibility 0.3s ease allow-discrete;
+  }
+
+  .faq__item[open]::details-content {
+    block-size: auto;
+  }
 }
 
 /* Footer */
@@ -1856,6 +1951,10 @@ summary:focus-visible {
     justify-content: center;
     gap: 40px 24px;
   }
+
+  .stat {
+    flex: 0 1 379px;
+  }
 }
 
 @media (max-width: 1179px) {
@@ -1898,6 +1997,10 @@ summary:focus-visible {
   .melting {
     flex-direction: column;
     align-items: center;
+  }
+
+  .melting__art {
+    margin-left: 0;
   }
 
   .melting__text {
@@ -1998,7 +2101,7 @@ summary:focus-visible {
   }
 
   .hero__title-outline {
-    -webkit-text-stroke-width: 1.5px;
+    -webkit-text-stroke-width: 3px;
   }
 
   .melting__title {
@@ -2020,6 +2123,10 @@ summary:focus-visible {
 
   .multiplier__inner {
     padding: 48px 20px;
+  }
+
+  .bar__live {
+    font-size: 13px;
   }
 
   .melting__lists {
@@ -2092,5 +2199,14 @@ summary:focus-visible {
   *::before,
   *::after {
     transition: none !important;
+  }
+
+  .chart.is-celebrating .bar[data-months="36"] .bar__value,
+  .faq__item[open] p {
+    animation: none;
+  }
+
+  .faq__item::details-content {
+    transition: none;
   }
 }

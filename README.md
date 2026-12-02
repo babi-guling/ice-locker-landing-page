@@ -34,5 +34,8 @@ Then open http://localhost:8000.
   - header navigation, Dashboard and account;
   - Discord, Telegram and Docs;
   - footer buttons, Terms of use and Privacy policy.
-- **Chart colour.** The design shows only the "1 year" state, so the colour of the 1-year bar when another period is selected is an assumption: `rgba(46, 48, 240, 0.4)`, between the 3-month and 2-year bars.
+- **Multiplier chart.** The page keeps the four bars from the design (3 months, 1 year, 2 years, 3 years), but the slider moves by month. The bar after the selected period fills up to the current value and shows it inside, so the intermediate values are visible. Bars beyond the selected period stay as empty outlines, while the static design shows them all filled.
+  - Multiplier = 1 + 3 × years. The formula gives all four design values (1.75×, 4×, 7×, 10×), but it is not confirmed against the protocol.
+  - The partial fill interpolates between the four design heights. Filled bars use opacity 0.2 + 0.2 × years, which matches the design.
+  - When the slider reaches 3 years, the 10× value jumps and a few sparkles flash around it. This effect is not in the design. It is turned off for visitors whose system asks for reduced motion.
 - **Layout below 1774 px.** The design covers desktop only, so the tablet and mobile layouts are an adaptation.

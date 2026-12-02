@@ -157,7 +157,7 @@
           <p class="stat__value">13,291,017,953</p>
           <p class="stat__label">Total AQUA Locked</p>
         </div>
-        <div class="stat stat--narrow">
+        <div class="stat">
           <img class="stat__bg" src="./assets/img/stat-card-364.svg" alt="" />
           <img class="stat__icon stat__icon--ice" src="./assets/img/stat-ice.svg" alt="" width="46" height="51" />
           <p class="stat__value">61,878,851,217</p>
@@ -230,7 +230,7 @@
                 <strong>1,000</strong>
                 <span>AQUA</span>
               </div>
-              <span class="example__op">*</span>
+              <span class="example__op">×</span>
               <div class="example__term">
                 <span class="example__icon example__icon--calendar"><img src="./assets/img/example-calendar.svg" alt="" width="10" height="10" /></span>
                 <strong>1 year</strong>
@@ -307,53 +307,70 @@
             </p>
           </div>
 
-          <div class="chart" id="chart" data-selected="1">
+          <!--
+            Four bars as in the design. The slider moves by month from 3 months to 3 years; the bar after the selected period
+            fills up to the current value. Multiplier = 1 + 3 × years, which gives the design values 1.75×, 4×, 7× and 10×.
+          -->
+          <div class="chart" id="chart" data-months="12" style="--x:37.6181%">
             <div class="chart__bars">
-              <div class="bar" data-index="0" style="height:120px">
+              <div class="bar is-full" data-months="3" style="--pos:11.7202%;--a:0.25">
                 <span class="bar__value">1.75×</span>
-                <span class="bar__fill"></span>
+                <span class="bar__tube" style="height:80px">
+                  <span class="bar__fill" style="height:80px"></span>
+                  <span class="bar__live" aria-hidden="true"></span>
+                </span>
               </div>
-              <div class="bar is-selected" data-index="1" style="height:184px">
+              <div class="bar is-full is-selected" data-months="12" style="--pos:37.6181%;--a:0.40">
                 <span class="bar__value">4×</span>
-                <span class="bar__fill"></span>
+                <span class="bar__tube" style="height:144px">
+                  <span class="bar__fill" style="height:144px"></span>
+                  <span class="bar__live" aria-hidden="true"></span>
+                </span>
               </div>
-              <div class="bar" data-index="2" style="height:269px">
+              <div class="bar" data-months="24" style="--pos:62.5709%;--a:0.60">
                 <span class="bar__value">7×</span>
-                <span class="bar__fill"></span>
+                <span class="bar__tube" style="height:229px">
+                  <span class="bar__fill" style="height:0px"></span>
+                  <span class="bar__live" aria-hidden="true"></span>
+                </span>
               </div>
-              <div class="bar" data-index="3" style="height:391px">
+              <div class="bar" data-months="36" style="--pos:87.5236%;--a:0.80">
                 <span class="bar__max">Max</span>
                 <span class="bar__value">10×</span>
-                <span class="bar__fill"></span>
+                <span class="bar__tube" style="height:323px">
+                  <span class="bar__fill" style="height:0px"></span>
+                  <span class="bar__live" aria-hidden="true"></span>
+                </span>
               </div>
+              <div class="chart__fx" aria-hidden="true"></div>
             </div>
 
             <div class="slider">
               <span class="slider__track"></span>
               <span class="slider__fill"></span>
-              <img class="slider__tick" data-index="0" src="./assets/img/tick-active.svg" alt="" />
-              <img class="slider__tick" data-index="1" src="./assets/img/tick-active.svg" alt="" />
-              <img class="slider__tick" data-index="2" src="./assets/img/tick-idle.svg" alt="" />
-              <img class="slider__tick" data-index="3" src="./assets/img/tick-idle.svg" alt="" />
+              <img class="slider__tick" data-months="3" src="./assets/img/tick-active.svg" alt="" style="--pos:11.7202%" />
+              <img class="slider__tick" data-months="12" src="./assets/img/tick-active.svg" alt="" style="--pos:37.6181%" />
+              <img class="slider__tick" data-months="24" src="./assets/img/tick-idle.svg" alt="" style="--pos:62.5709%" />
+              <img class="slider__tick" data-months="36" src="./assets/img/tick-idle.svg" alt="" style="--pos:87.5236%" />
               <span class="slider__knob"><span></span></span>
               <span class="slider__label">1y</span>
               <input
                 class="slider__input"
                 type="range"
-                min="0"
-                max="3"
+                min="3"
+                max="36"
                 step="1"
-                value="1"
+                value="12"
                 aria-label="Unlock period"
                 aria-valuetext="1 year, 4× multiplier"
               />
             </div>
 
             <div class="chart__periods">
-              <button type="button" data-index="0" aria-pressed="false">3 months</button>
-              <button type="button" data-index="1" class="is-selected" aria-pressed="true">1 year</button>
-              <button type="button" data-index="2" aria-pressed="false">2 years</button>
-              <button type="button" data-index="3" aria-pressed="false">3 years</button>
+              <button type="button" data-months="3" aria-pressed="false" style="--pos:11.7202%">3 months</button>
+              <button type="button" data-months="12" class="is-selected" aria-pressed="true" style="--pos:37.6181%">1 year</button>
+              <button type="button" data-months="24" aria-pressed="false" style="--pos:62.5709%">2 years</button>
+              <button type="button" data-months="36" aria-pressed="false" style="--pos:87.5236%">3 years</button>
             </div>
           </div>
         </div>
@@ -376,7 +393,7 @@
             <span class="tag tag--unlocking"><img src="./assets/img/dot-unlocking.svg" alt="" width="6" height="6" />UNLOCKING</span>
             <h3>Melting</h3>
             <p>Your exit date is set. Your ICE power melts gradually down to 1× your AQUA. Your AQUA stays locked until the exit date.</p>
-            <p class="stage__hint">↺&nbsp;&nbsp;You can make it Active again</p>
+            <p class="stage__hint"><span aria-hidden="true">↺</span><span>You can make it Active&nbsp;again</span></p>
           </article>
           <span class="connector" aria-hidden="true"><img src="./assets/img/connector-arrow.svg" alt="" width="16" height="16" /></span>
           <article class="card stage">
