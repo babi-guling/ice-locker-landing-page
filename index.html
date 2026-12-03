@@ -8,7 +8,7 @@
       name="description"
       content="Lock AQUA to get ICE power. Use it to boost your liquidity rewards, vote for markets and shape the Aquarius DAO — all from a single lock."
     />
-    <link rel="stylesheet" href="./styles.css?v=2026-12-03-8" />
+    <link rel="stylesheet" href="./styles.css?v=2026-12-03-9" />
   </head>
   <body>
     <!-- Header (Figma 14534:14048) -->
@@ -233,18 +233,21 @@
               <span class="example__op">×</span>
               <div class="example__term">
                 <span class="example__icon example__icon--calendar"><img src="./assets/img/example-calendar.svg" alt="" width="10" height="10" /></span>
-                <strong>1-year</strong>
+                <strong>1 year</strong>
                 <span>unlock period</span>
               </div>
-              <span class="example__op">=</span>
-              <div class="example__term example__term--result">
-                <span class="example__tokens" aria-hidden="true">
-                  <span class="example__token" style="left:26.44px;top:0.18px"><img src="./assets/img/example-token-909.svg" alt="" /></span>
-                  <span class="example__token" style="left:12.96px;top:0"><img src="./assets/img/example-token-908.svg" alt="" /></span>
-                  <span class="example__token" style="left:0;top:0.18px"><img src="./assets/img/example-token-910.svg" alt="" /></span>
-                </span>
-                <strong>4,000</strong>
-                <span>of each token</span>
+              <!-- "=" and the result stay together when the formula wraps on narrow phones -->
+              <div class="example__result">
+                <span class="example__op">=</span>
+                <div class="example__term example__term--result">
+                  <span class="example__tokens" aria-hidden="true">
+                    <span class="example__token" style="left:26.44px;top:0.18px"><img src="./assets/img/example-token-909.svg" alt="" /></span>
+                    <span class="example__token" style="left:12.96px;top:0"><img src="./assets/img/example-token-908.svg" alt="" /></span>
+                    <span class="example__token" style="left:0;top:0.18px"><img src="./assets/img/example-token-910.svg" alt="" /></span>
+                  </span>
+                  <strong>4,000</strong>
+                  <span>of each token</span>
+                </div>
               </div>
             </div>
           </div>
@@ -384,9 +387,12 @@
           <div class="melting__heading">
             <p class="eyebrow">Melting</p>
             <h2 class="melting__title" id="melting-title">Your ICE power melts.<br />Your AQUA does not.</h2>
+            <!-- The stage names are shown as the same labels as in Lifecycle and the Unlocking timeline (not in the design). -->
             <p class="subtitle">
-              Melting is the gradual decrease of ICE power while a lock is Unlocking — by the exit date it’s down to 1× your
-              AQUA. It starts only when you press Start unlocking — while a lock is Active, nothing melts.
+              Melting is the gradual decrease of ICE power while a lock is
+              <span class="tag tag--unlocking tag--inline"><img src="./assets/img/tag-unlocking.svg" alt="" width="16" height="16" />Unlocking</span>
+              — by the exit date it’s down to 1× your AQUA. It starts only when you press Start unlocking — nothing melts while
+              a lock is <span class="tag tag--active tag--inline"><img src="./assets/img/tag-active.svg" alt="" width="16" height="16" />Active</span>.
             </p>
           </div>
           <div class="melting__lists">
@@ -423,7 +429,7 @@
         <div class="stages">
           <article class="card stage">
             <span class="tag tag--active"><img src="./assets/img/tag-active.svg" alt="" width="16" height="16" />ACTIVE</span>
-            <h3>Frozen solid</h3>
+            <h3>Frozen</h3>
             <p>Your power is fixed. No countdown, no exit date, nothing to renew. You can add AQUA or extend your unlock period at any time.</p>
           </article>
           <span class="connector" aria-hidden="true"><img src="./assets/img/connector-swap.svg" alt="" width="16" height="16" /></span>
@@ -800,6 +806,6 @@
       </div>
     </footer>
 
-    <script src="./app.js?v=2026-12-03-8"></script>
+    <script src="./app.js?v=2026-12-03-9"></script>
   </body>
 </html>

@@ -35,9 +35,9 @@ Then open http://localhost:8000.
 - **Wording that differs from the original frame.** These changes were made on the page after a review. They are also in the updated copy of the frame, [0.0 AboutICE (node 14665:5485)](https://www.figma.com/design/tFeGbTpnHIa54nv7GfGvrK/%E2%99%92-Interfaces---Aqua?node-id=14665-5485), together with the small multiplier chart in Unlocking and the hidden FAQ questions. The original frame 14534:13930 keeps the earlier wording.
   - hero button "How it works" without the question mark, and "Total AQUA locked" and "Total ICE issued" in sentence case;
   - How it works: "from 13 weeks to 3 years" in step 1, and power melting "to 1×" in step 4;
-  - the example in One lock, three powers: "1-year unlock period" and "4,000";
-  - Melting: the subtitle adds "by the exit date it’s down to 1× your AQUA";
-  - Lifecycle: "including any delegation" is removed from Finished until delegation is explained;
+  - the example in One lock, three powers: "1 year unlock period" and "4,000". The card takes the width of the formula instead of the design's 260 px box, so it fits whatever font the visitor has, and on the narrowest phones "= 4,000" moves to a second line;
+  - Melting: the subtitle adds "by the exit date it’s down to 1× your AQUA" and ends with "nothing melts while a lock is Active". Unlocking and Active in it are shown as the stage labels. In Figma the paragraph is a wrapping auto-layout of words with Stage Tag instances, since a text layer can't hold them;
+  - Lifecycle: the Active card is titled "Frozen" instead of "Frozen solid", and "including any delegation" is removed from Finished until delegation is explained;
   - Multiplier: "13 weeks (about 3 months)";
   - Unlocking: the examples of making the lock Active again start with "If you start unlocking again right away:", since an Active lock has no exit date;
   - Unlocking: the exit step has a FINISHED tag and reads "Exit date · AQUA ready to withdraw" with "1,000 (1×)", and the Monday footnote is reworded.

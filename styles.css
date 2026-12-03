@@ -784,8 +784,8 @@ summary:focus-visible {
   );
 }
 
+/* The card takes the width of the formula, so it fits whatever font the visitor has (the design's box is 260 px). */
 .example__label {
-  width: 260px;
   margin: 0;
   color: var(--violet);
   font-size: 12px;
@@ -798,7 +798,11 @@ summary:focus-visible {
   display: flex;
   align-items: center;
   gap: 12px;
-  width: 260px;
+}
+
+/* Groups "=" with the result; on wider screens its children sit in the formula row as usual. */
+.example__result {
+  display: contents;
 }
 
 .example__term {
@@ -1374,6 +1378,12 @@ summary:focus-visible {
 .tag--finished {
   background: #ccfadf;
   color: #002600;
+}
+
+/* A label inside running text: 28 px tall, so it fits the 32 px line; the word is typed normally for screen readers. */
+.tag--inline {
+  text-transform: uppercase;
+  vertical-align: baseline;
 }
 
 /* Withdrawn is not in the locker app's set, so it keeps the earlier dot style. */
@@ -2678,9 +2688,21 @@ summary:focus-visible {
     grid-template-columns: 1fr;
   }
 
-  .example__label,
-  .example__formula {
-    width: auto;
+  /* On phones the example card loses some padding, and on the narrowest screens the result moves to a second line. */
+  .example {
+    max-width: 100%;
+    padding: 16px 20px;
+  }
+
+  .example__formula,
+  .example__result {
+    flex-wrap: wrap;
+    gap: 12px 8px;
+  }
+
+  .example__result {
+    display: flex;
+    align-items: center;
   }
 
   .sample__label {
