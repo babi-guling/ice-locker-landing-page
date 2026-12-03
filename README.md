@@ -30,8 +30,17 @@ Then open http://localhost:8000.
 ## Open items
 
 - **FAQ answers.** The design has an answer only for "What is ICE power?".
-  - Answers marked `data-source="page"` reuse sentences from other sections of the same design.
-  - Five questions marked `data-todo` show "Answer coming soon." until real answers are written.
+  - Answers marked `data-source="page"` reuse sentences from other sections of the same design. The answers to "How long can I lock AQUA?", "What happens if I never press Start unlocking?" and "Can I add AQUA or extend an existing lock?" were written for the FAQ.
+  - Five questions marked `data-todo` are hidden until real answers are written: shortening the unlock period, multiple locks, delegation, older locks and how the rules are enforced.
+- **Wording that differs from the original frame.** These changes were made on the page after a review. They are also in the updated copy of the frame, [0.0 AboutICE (node 14665:5485)](https://www.figma.com/design/tFeGbTpnHIa54nv7GfGvrK/%E2%99%92-Interfaces---Aqua?node-id=14665-5485), together with the small multiplier chart in Unlocking and the hidden FAQ questions. The original frame 14534:13930 keeps the earlier wording.
+  - hero button "How it works" without the question mark, and "Total AQUA locked" and "Total ICE issued" in sentence case;
+  - How it works: "from 13 weeks to 3 years" in step 1, and power melting "to 1×" in step 4;
+  - the example in One lock, three powers: "1-year unlock period" and "4,000";
+  - Melting: the subtitle adds "by the exit date it’s down to 1× your AQUA";
+  - Lifecycle: "including any delegation" is removed from Finished until delegation is explained;
+  - Multiplier: "13 weeks (about 3 months)";
+  - Unlocking: the examples of making the lock Active again start with "If you start unlocking again right away:", since an Active lock has no exit date;
+  - Unlocking: the exit step has a FINISHED tag and reads "Exit date · AQUA ready to withdraw" with "1,000 (1×)", and the Monday footnote is reworded.
 - **Links.** These links are `#` placeholders until the targets are confirmed:
   - header navigation, Dashboard and account;
   - Discord, Telegram and Docs;
@@ -52,7 +61,7 @@ Then open http://localhost:8000.
   - For another period, the example takes 1,000 AQUA × the multiplier and the middle step goes halfway, in whole months. Power at that step is the multiplier for the time left, as in the 1-year example (2,500 after 6 months).
   - The first row shows making the lock Active again with the time left (at least 3 months) and the second with the full period. With 3 months both rows would match, so only one is shown.
   - This uses the same unconfirmed formula as the chart.
-  - Under the heading sits a small copy of the multiplier chart, which is not in the design. It sets the same period as the chart, so the example can be changed without scrolling back.
+  - Under the heading sits a small copy of the multiplier chart. It is not in the original frame, only in the updated copy. It sets the same period as the chart, so the example can be changed without scrolling back.
     - The four presets are evenly spaced, and the bars are the chart's heights at 0.3. Reaching 3 years makes the 10× label jump with sparkles, as on the chart.
     - The copy shows from 1024 px wide, where the heading stays in view, and only while the chart's own slider is off screen. Narrower screens don't show it.
 - **Layout below 1774 px.** The design covers desktop only, so the tablet and mobile layouts are an adaptation.

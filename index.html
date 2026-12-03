@@ -8,7 +8,7 @@
       name="description"
       content="Lock AQUA to get ICE power. Use it to boost your liquidity rewards, vote for markets and shape the Aquarius DAO — all from a single lock."
     />
-    <link rel="stylesheet" href="./styles.css?v=2026-12-03-4" />
+    <link rel="stylesheet" href="./styles.css?v=2026-12-03-6" />
   </head>
   <body>
     <!-- Header (Figma 14534:14048) -->
@@ -92,7 +92,7 @@
             </p>
             <div class="hero__actions">
               <a class="btn btn--primary" href="https://aqua.network/locker">Lock AQUA</a>
-              <a class="btn btn--secondary" href="#how-it-works">How it works?</a>
+              <a class="btn btn--secondary" href="#how-it-works">How it works</a>
             </div>
           </div>
 
@@ -155,13 +155,13 @@
           <img class="stat__bg" src="./assets/img/stat-card-366.svg" alt="" />
           <img class="stat__icon" src="./assets/img/token-aqua.svg" alt="" width="50" height="50" />
           <p class="stat__value">13,291,017,953</p>
-          <p class="stat__label">Total AQUA Locked</p>
+          <p class="stat__label">Total AQUA locked</p>
         </div>
         <div class="stat">
           <img class="stat__bg" src="./assets/img/stat-card-364.svg" alt="" />
           <img class="stat__icon stat__icon--ice" src="./assets/img/stat-ice.svg" alt="" width="46" height="51" />
           <p class="stat__value">61,878,851,217</p>
-          <p class="stat__label">Total ICE Issued</p>
+          <p class="stat__label">Total ICE issued</p>
         </div>
         <div class="stat">
           <img class="stat__bg" src="./assets/img/stat-card-366.svg" alt="" />
@@ -182,7 +182,7 @@
             <span class="step__num">1</span>
             <div class="step__text">
               <h3>Lock AQUA</h3>
-              <p>Choose how much AQUA to lock and pick an unlock period — anywhere from 3 months to 3 years.</p>
+              <p>Choose how much AQUA to lock and pick an unlock period — anywhere from 13 weeks to 3 years.</p>
             </div>
           </li>
           <li class="step">
@@ -205,7 +205,7 @@
             </span>
             <div class="step__text">
               <h3>Unlock when you’re ready</h3>
-              <p>Press Start unlocking. Your power melts over your unlock period, then you withdraw all of your AQUA.</p>
+              <p>Press Start unlocking. Your power melts to 1× over your unlock period, then you withdraw all of your AQUA.</p>
             </div>
           </li>
         </ol>
@@ -233,8 +233,8 @@
               <span class="example__op">×</span>
               <div class="example__term">
                 <span class="example__icon example__icon--calendar"><img src="./assets/img/example-calendar.svg" alt="" width="10" height="10" /></span>
-                <strong>1 year</strong>
-                <span>lock</span>
+                <strong>1-year</strong>
+                <span>unlock period</span>
               </div>
               <span class="example__op">=</span>
               <div class="example__term example__term--result">
@@ -243,7 +243,7 @@
                   <span class="example__token" style="left:12.96px;top:0"><img src="./assets/img/example-token-908.svg" alt="" /></span>
                   <span class="example__token" style="left:0;top:0.18px"><img src="./assets/img/example-token-910.svg" alt="" /></span>
                 </span>
-                <strong>4000</strong>
+                <strong>4,000</strong>
                 <span>of each token</span>
               </div>
             </div>
@@ -385,8 +385,8 @@
             <p class="eyebrow">Melting</p>
             <h2 class="melting__title" id="melting-title">Your ICE power melts.<br />Your AQUA does not.</h2>
             <p class="subtitle">
-              Melting is the gradual decrease of ICE power while a lock is Unlocking. It starts only when you press Start
-              unlocking — while a lock is Active, nothing melts.
+              Melting is the gradual decrease of ICE power while a lock is Unlocking — by the exit date it’s down to 1× your
+              AQUA. It starts only when you press Start unlocking — while a lock is Active, nothing melts.
             </p>
           </div>
           <div class="melting__lists">
@@ -437,7 +437,7 @@
           <article class="card stage">
             <span class="tag tag--finished"><img src="./assets/img/dot-finished.svg" alt="" width="6" height="6" />FINISHED</span>
             <h3>Ready to withdraw</h3>
-            <p>Your AQUA is available. You keep 1× ICE power — including any delegation — until you withdraw.</p>
+            <p>Your AQUA is available. You keep 1× ICE power until you withdraw.</p>
           </article>
           <span class="connector" aria-hidden="true"><img src="./assets/img/connector-arrow.svg" alt="" width="16" height="16" /></span>
           <article class="card stage">
@@ -454,7 +454,7 @@
           <div class="multiplier__copy">
             <h2 class="h3" id="multiplier-title">The longer the unlock period, the more power</h2>
             <p class="subtitle">
-              Pick any unlock period from 13 weeks to 3 years. Your multiplier grows smoothly from <b>1.75×</b> to
+              Pick any unlock period from 13 weeks (about 3 months) to 3 years. Your multiplier grows smoothly from <b>1.75×</b> to
               <b>10× </b>— the presets are just handy points on the curve.
             </p>
             <div class="formula">
@@ -558,7 +558,7 @@
             has scrolled off screen. The four presets are evenly spaced, and the bars are the chart's heights at 0.3.
           -->
           <div class="mini-chart" id="mini-chart" style="--x:37.5%" hidden>
-            <p class="mini-chart__head"><span>Unlock period</span><b class="mini-chart__value">4×</b></p>
+            <p class="mini-chart__head"><span>Multiplier</span><b class="mini-chart__value">4×</b></p>
             <div class="mini-chart__bars" aria-hidden="true">
               <button type="button" tabindex="-1" class="mini-bar is-full" data-months="3" style="--pos:12.5%;--a:0.25;--fill:24px">
                 <span>1.75×</span><i style="height:24px"></i>
@@ -646,6 +646,7 @@
                 <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>No cooldown.</b> You can start unlocking again right away.</span></li>
               </ul>
               <div class="sample">
+                <p class="sample__note">If you start unlocking again right away:</p>
                 <div class="sample__row"><span data-example="again-short">Active again with 6 months</span><b data-example="again-short-result">2,500 · same exit date</b></div>
                 <div class="sample__row" data-example="again-full-row"><span data-example="again-full">Active again with 1 year</span><b data-example="again-full-result">4,000 · exit 6 months later</b></div>
               </div>
@@ -653,15 +654,16 @@
           </li>
           <li class="unlocking__step unlocking__step--finished">
             <span class="unlocking__marker" aria-hidden="true"></span>
-            <p class="unlocking__value"><span>Exit date</span><b>1,000 · AQUA ready</b></p>
+            <span class="tag tag--finished"><img src="./assets/img/dot-finished.svg" alt="" width="6" height="6" />FINISHED</span>
+            <p class="unlocking__value"><span>Exit date · AQUA ready to withdraw</span><b>1,000 (1×)</b></p>
             <p class="note note--dark">
               <img src="./assets/img/icon-moreinfo.svg" alt="" width="16" height="16" />
               <span>You can’t withdraw early or withdraw part of a lock — your AQUA is available on the exit date.</span>
             </p>
             <div class="unlocking__notes">
               <p>
-                Exit dates are rounded up to the next Monday 00:00 UTC, so your unlock period may run a few days longer — with
-                slightly more power at the start.
+                Exit dates are rounded up to the next Monday 00:00 UTC. Your unlock period may run a few days longer, so your
+                power at the start of unlocking is slightly higher.
               </p>
               <p>Once the exit date has passed, a lock can’t be made Active again. Withdraw your AQUA and create a new lock.</p>
             </div>
@@ -684,7 +686,8 @@
 
           <!--
             Only the first answer exists in the Figma file. Answers marked data-source="page" reuse sentences
-            from other sections of the same design; items marked data-todo have no answer yet.
+            from other sections of the same design; the others were written for the FAQ and approved.
+            Items marked data-todo have no answer yet and stay hidden until they get one.
           -->
           <div class="faq__list">
             <details class="faq__item" open>
@@ -694,9 +697,12 @@
                 ICE, upvoteICE and governICE — used for liquidity boosts, market voting and DAO voting.
               </p>
             </details>
-            <details class="faq__item" data-source="page">
+            <details class="faq__item">
               <summary>How long can I lock AQUA?</summary>
-              <p>Pick any unlock period from 13 weeks to 3 years.</p>
+              <p>
+                As long as you like — a lock has no end date. What you pick is the unlock period, from 13 weeks to 3 years: how
+                long it takes to get your AQUA back after you press Start unlocking.
+              </p>
             </details>
             <details class="faq__item" data-source="page">
               <summary>Can I withdraw my AQUA early?</summary>
@@ -706,19 +712,25 @@
               <summary>Does my AQUA decrease when ICE melts?</summary>
               <p>Your ICE power melts. Your AQUA does not. Every token comes back to you.</p>
             </details>
-            <details class="faq__item" data-source="page">
+            <details class="faq__item">
               <summary>What happens if I never press Start unlocking?</summary>
-              <p>Your power is fixed. No countdown, no exit date, nothing to renew.</p>
+              <p>
+                Your AQUA stays locked and your ICE power stays the same — no countdown, no exit date, nothing to renew. To get
+                your AQUA back, press Start unlocking and wait out your unlock period.
+              </p>
             </details>
-            <details class="faq__item" data-source="page">
+            <details class="faq__item">
               <summary>Can I add AQUA or extend an existing lock?</summary>
-              <p>You can add AQUA or extend your unlock period at any time.</p>
+              <p>
+                While a lock is Active, you can add AQUA or extend your unlock period at any time. While it’s Unlocking, you
+                can make it Active again and add AQUA in the same step.
+              </p>
             </details>
-            <details class="faq__item" data-todo>
+            <details class="faq__item" data-todo hidden>
               <summary>Can I shorten my unlock period?</summary>
               <p class="faq__todo">Answer coming soon.</p>
             </details>
-            <details class="faq__item" data-todo>
+            <details class="faq__item" data-todo hidden>
               <summary>Can I have multiple locks?</summary>
               <p class="faq__todo">Answer coming soon.</p>
             </details>
@@ -734,15 +746,15 @@
               <summary>How does the ICE boost work?</summary>
               <p>ICE boosts your eligible liquidity rewards by up to 2.5×, depending on your share of ICE and your pool positions.</p>
             </details>
-            <details class="faq__item" data-todo>
+            <details class="faq__item" data-todo hidden>
               <summary>Can I delegate my ICE?</summary>
               <p class="faq__todo">Answer coming soon.</p>
             </details>
-            <details class="faq__item" data-todo>
+            <details class="faq__item" data-todo hidden>
               <summary>What happens to locks I created before?</summary>
               <p class="faq__todo">Answer coming soon.</p>
             </details>
-            <details class="faq__item" data-todo>
+            <details class="faq__item" data-todo hidden>
               <summary>How are the lock rules enforced?</summary>
               <p class="faq__todo">Answer coming soon.</p>
             </details>
@@ -784,6 +796,6 @@
       </div>
     </footer>
 
-    <script src="./app.js?v=2026-12-03-4"></script>
+    <script src="./app.js?v=2026-12-03-6"></script>
   </body>
 </html>

@@ -221,7 +221,10 @@
   const AQUA = 1000;
   const MIN_PERIOD = 3; // 13 weeks, the shortest unlock period
   const power = (months) => (AQUA * multiplier(months)).toLocaleString("en-US");
-  const adjective = (months) => (months % 12 ? `${months}-month` : `${months / 12}-year`);
+  // "1-year unlock period" for whole years, as in the design; "unlock period of 1 year 6 months" otherwise,
+  // in the same words as the rows below.
+  const periodPhrase = (months) =>
+    months % 12 ? `unlock period of ${longPeriod(months)}` : `${months / 12}-year unlock period`;
 
   function showExample(months) {
     if (!example.power) return;
@@ -237,7 +240,7 @@
     };
 
     example.power.textContent = power(months);
-    example.caption.textContent = `For example, 1,000 AQUA · ${adjective(months)} unlock period`;
+    example.caption.textContent = `For example, 1,000 AQUA · ${periodPhrase(months)}`;
     example.into.textContent = `${longPeriod(into)} into unlocking`;
     example["into-power"].textContent = power(left);
     example["again-short"].textContent = `Active again with ${longPeriod(again)}`;

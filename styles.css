@@ -1982,6 +1982,14 @@ summary:focus-visible {
   white-space: nowrap;
 }
 
+/* The condition the exit dates in the rows below depend on. */
+.sample__note {
+  margin: 12px 0 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 20px;
+}
+
 .sample__row {
   display: flex;
   align-items: center;
