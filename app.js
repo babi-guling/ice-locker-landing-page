@@ -169,6 +169,9 @@
   const HEIGHTS = { 3: 80, 12: 144, 24: 229, 36: 323 }; // bar heights in the design, px
   const CENTRES = { 3: 62, 12: 199, 24: 331, 36: 463 }; // bar centres on the 529 px design chart
   const CHART_WIDTH = 529;
+  // The mini chart under the Unlocking heading: the presets evenly spaced (% of its width), the bars at 0.3 of the chart.
+  const MINI_CENTRES = { 3: 12.5, 12: 37.5, 24: 62.5, 36: 87.5 };
+  const MINI_HEIGHTS = { 3: 24, 12: 43, 24: 69, 36: 97 };
   const TICK_ACTIVE = "./assets/img/tick-active.svg";
   const TICK_IDLE = "./assets/img/tick-idle.svg";
 
@@ -185,11 +188,11 @@
     return table[36];
   }
 
-  function monthsAt(x) {
+  function monthsAt(x, centres = CENTRES) {
     for (let i = 0; i < PRESETS.length - 1; i++) {
       const a = PRESETS[i];
       const b = PRESETS[i + 1];
-      if (x <= CENTRES[b]) return a + ((x - CENTRES[a]) * (b - a)) / (CENTRES[b] - CENTRES[a]);
+      if (x <= centres[b]) return a + ((x - centres[a]) * (b - a)) / (centres[b] - centres[a]);
     }
     return 36;
   }
@@ -210,6 +213,41 @@
     return parts.join(" ");
   };
 
+  // The Unlocking timeline tells its example for the period picked here: 1,000 AQUA, halfway through
+  // unlocking, then making the lock Active again. While unlocking, power follows the same multiplier
+  // for the time left, as in the design's 1-year example (4,000, then 2,500 after 6 months).
+  const example = {};
+  document.querySelectorAll("[data-example]").forEach((el) => (example[el.dataset.example] = el));
+  const AQUA = 1000;
+  const MIN_PERIOD = 3; // 13 weeks, the shortest unlock period
+  const power = (months) => (AQUA * multiplier(months)).toLocaleString("en-US");
+  const adjective = (months) => (months % 12 ? `${months}-month` : `${months / 12}-year`);
+
+  function showExample(months) {
+    if (!example.power) return;
+
+    const into = Math.floor(months / 2); // halfway, in whole months
+    const left = months - into;
+    // A new period can't be shorter than the time left, or than 13 weeks.
+    const again = Math.max(left, MIN_PERIOD);
+    // Active again at `into` and unlocking right away moves the exit from `months` to `into + period`.
+    const exit = (period) => {
+      const shift = into + period - months;
+      return shift ? `exit ${longPeriod(shift)} later` : "same exit date";
+    };
+
+    example.power.textContent = power(months);
+    example.caption.textContent = `For example, 1,000 AQUA · ${adjective(months)} unlock period`;
+    example.into.textContent = `${longPeriod(into)} into unlocking`;
+    example["into-power"].textContent = power(left);
+    example["again-short"].textContent = `Active again with ${longPeriod(again)}`;
+    example["again-short-result"].textContent = `${power(again)} · ${exit(again)}`;
+    example["again-full"].textContent = `Active again with ${longPeriod(months)}`;
+    example["again-full-result"].textContent = `${power(months)} · ${exit(months)}`;
+    // With 3 months both rows would say the same, so the second one hides.
+    example["again-full-row"].hidden = again === months;
+  }
+
   const bars = [...chart.querySelectorAll(".bar")];
   const periods = chart.querySelectorAll(".chart__periods button");
   const ticks = chart.querySelectorAll(".slider__tick");
@@ -218,6 +256,17 @@
   const input = chart.querySelector(".slider__input");
   const fx = chart.querySelector(".chart__fx");
   const maxValue = chart.querySelector('.bar[data-months="36"] .bar__value');
+
+  const mini = document.getElementById("mini-chart");
+  const miniBars = mini ? [...mini.querySelectorAll(".mini-bar")] : [];
+  const miniPeriods = mini ? mini.querySelectorAll(".chart__periods button") : [];
+  const miniTicks = mini ? mini.querySelectorAll(".slider__tick") : [];
+  const miniSlider = mini && mini.querySelector(".slider");
+  const miniLabel = mini && mini.querySelector(".slider__label");
+  const miniInput = mini && mini.querySelector(".slider__input");
+  const miniValue = mini && mini.querySelector(".mini-chart__value");
+  const miniFx = mini && mini.querySelector(".chart__fx");
+  const miniMax = mini && mini.querySelector('.mini-bar[data-months="36"] > span');
   // Sparkles around the 10× value: offset from its centre in px, and relative size.
   const SPARKLES = [
     [-38, -14, 1],
@@ -227,23 +276,24 @@
     [2, -34, 0.7],
   ];
 
-  function celebrate() {
-    if (reducedMotion.matches || !fx || typeof fx.animate !== "function") return;
+  // `scale` shrinks the sparkles and their spread for the mini chart.
+  function celebrate(root, fx, label, scale = 1) {
+    if (!root || reducedMotion.matches || !fx || typeof fx.animate !== "function") return;
 
-    chart.classList.remove("is-celebrating");
-    void chart.offsetWidth; // restart the jump if it is still running
-    chart.classList.add("is-celebrating");
+    root.classList.remove("is-celebrating");
+    void root.offsetWidth; // restart the jump if it is still running
+    root.classList.add("is-celebrating");
 
     const box = fx.getBoundingClientRect();
-    const value = maxValue.getBoundingClientRect();
+    const value = label.getBoundingClientRect();
     const x = value.left + value.width / 2 - box.left;
     const y = value.top + value.height / 2 - box.top;
 
     SPARKLES.forEach(([dx, dy, size], i) => {
       const sparkle = document.createElement("span");
-      sparkle.className = i % 2 ? "chart__sparkle chart__sparkle--violet" : "chart__sparkle";
-      sparkle.style.left = `${x + dx}px`;
-      sparkle.style.top = `${y + dy}px`;
+      sparkle.className = `chart__sparkle${i % 2 ? " chart__sparkle--violet" : ""}${scale < 1 ? " chart__sparkle--small" : ""}`;
+      sparkle.style.left = `${x + dx * scale}px`;
+      sparkle.style.top = `${y + dy * scale}px`;
       fx.appendChild(sparkle);
       sparkle
         .animate(
@@ -259,6 +309,7 @@
   }
 
   maxValue.addEventListener("animationend", () => chart.classList.remove("is-celebrating"));
+  if (miniMax) miniMax.addEventListener("animationend", () => mini.classList.remove("is-celebrating"));
 
   let current = null;
 
@@ -299,11 +350,46 @@
     label.textContent = shortPeriod(months);
     input.value = String(months);
     input.setAttribute("aria-valuetext", `${longPeriod(months)}, ${text} multiplier`);
+    showMini(months, text);
+    showExample(months);
 
     // Celebrate only when the user moves onto 3 years, not on page load.
     const reachedMax = months === 36 && current !== null && current !== 36;
     current = months;
-    if (reachedMax) celebrate();
+    if (reachedMax) {
+      celebrate(chart, fx, maxValue);
+      celebrate(mini, miniFx, miniMax, 0.6);
+    }
+  }
+
+  function showMini(months, text) {
+    if (!mini) return;
+
+    mini.style.setProperty("--x", `${interpolate(MINI_CENTRES, months)}%`);
+    miniValue.textContent = text;
+    miniBars.forEach((bar, i) => {
+      const preset = Number(bar.dataset.months);
+      const previous = i ? PRESETS[i - 1] : 0;
+      const full = months >= preset;
+      const partial = !full && months > previous;
+      const height = full ? MINI_HEIGHTS[preset] : partial ? interpolate(MINI_HEIGHTS, months) : 0;
+
+      bar.classList.toggle("is-full", full);
+      bar.classList.toggle("is-selected", months === preset);
+      bar.style.setProperty("--fill", `${height}px`);
+    });
+    miniPeriods.forEach((button) => {
+      const on = Number(button.dataset.months) === months;
+      button.classList.toggle("is-selected", on);
+      button.setAttribute("aria-pressed", String(on));
+    });
+    miniTicks.forEach((tick) => {
+      const src = Number(tick.dataset.months) <= months ? TICK_ACTIVE : TICK_IDLE;
+      if (tick.getAttribute("src") !== src) tick.setAttribute("src", src);
+    });
+    miniLabel.textContent = shortPeriod(months);
+    miniInput.value = String(months);
+    miniInput.setAttribute("aria-valuetext", `${longPeriod(months)}, ${text} multiplier`);
   }
 
   // Dragging follows the design's uneven scale (3 months to 1 year is wider than each later year).
@@ -327,6 +413,34 @@
   input.addEventListener("input", () => select(input.value));
   bars.forEach((bar) => bar.addEventListener("click", () => select(bar.dataset.months)));
   periods.forEach((button) => button.addEventListener("click", () => select(button.dataset.months)));
+
+  if (mini) {
+    const selectAtMini = (event) => {
+      const rect = miniSlider.getBoundingClientRect();
+      select(monthsAt(((event.clientX - rect.left) / rect.width) * 100, MINI_CENTRES));
+    };
+    miniSlider.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      miniSlider.setPointerCapture(event.pointerId);
+      miniInput.focus({ preventScroll: true });
+      selectAtMini(event);
+    });
+    miniSlider.addEventListener("pointermove", (event) => {
+      if (miniSlider.hasPointerCapture(event.pointerId)) selectAtMini(event);
+    });
+    miniInput.addEventListener("input", () => select(miniInput.value));
+    miniBars.forEach((bar) => bar.addEventListener("click", () => select(bar.dataset.months)));
+    miniPeriods.forEach((button) => button.addEventListener("click", () => select(button.dataset.months)));
+
+    // The card shows only while the chart's own slider is off screen (see .is-shown in styles.css).
+    mini.hidden = false;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => mini.classList.toggle("is-shown", !entry.isIntersecting)).observe(slider);
+    } else {
+      mini.classList.add("is-shown");
+    }
+  }
 
   select(chart.dataset.months);
 })();

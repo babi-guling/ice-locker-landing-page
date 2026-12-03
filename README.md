@@ -10,8 +10,10 @@ Plain HTML, CSS and JavaScript with no build step and no external dependencies: 
 
 - `index.html` holds the markup for every section.
 - `styles.css` holds the styles. Sizes follow the Figma frame, with breakpoints at 1320, 1215, 1179, 1023, 767 and 599 px for smaller screens.
-- `app.js` does three jobs. It scales the fixed-size illustrations to fit narrow screens. It moves the Melting illustration with the mouse. It also drives the multiplier chart: the slider, the bar and period clicks, and the keyboard through the range input.
+- `app.js` does three jobs. It scales the fixed-size illustrations to fit narrow screens. It moves the Melting illustration with the mouse. It also drives the multiplier chart (the slider, the bar and period clicks, and the keyboard through the range input), its small copy in Unlocking on your terms and the example there, which follows the chart.
 - `assets/img/` holds the images and icons exported from Figma.
+
+`index.html` links `styles.css` and `app.js` with a version, for example `styles.css?v=2026-12-03`. Change the version whenever either file changes. Otherwise a browser can show new markup with an old cached stylesheet, and the page looks broken until a hard refresh. GitHub Pages lets browsers cache files for 10 minutes.
 
 The text uses Roboto when it is installed on the visitor's device and otherwise falls back to the system sans-serif font. The header uses Helvetica, as in the design.
 
@@ -43,4 +45,14 @@ Then open http://localhost:8000.
   - Moving the mouse over the block also adds bubbles to the drink: one per 36 px of mouse travel, up to 40 at once. They rise straight up inside the glass and pop at the surface.
   - The cubes, bubbles, lemon, surface and pattern run gentle loops while the illustration is on screen.
   - Both are turned off for visitors whose system asks for reduced motion.
+- **Unlocking on your terms.** A timeline with four steps: Active, Start unlocking, 6 months into unlocking, Exit date. The heading sits on the left and stays in view while the timeline scrolls; the sticky heading is not in the design.
+  - The Active step reuses the text of step 3 in How it works. The example caption sits under the 4,000 value.
+  - Making the lock Active again is a branch at the 6-month step, and the footnotes sit at the exit date.
+  - The example follows the period picked on the multiplier chart. The markup holds the 1-year case, which the chart starts on, so the page first shows the values from the design.
+  - For another period, the example takes 1,000 AQUA × the multiplier and the middle step goes halfway, in whole months. Power at that step is the multiplier for the time left, as in the 1-year example (2,500 after 6 months).
+  - The first row shows making the lock Active again with the time left (at least 3 months) and the second with the full period. With 3 months both rows would match, so only one is shown.
+  - This uses the same unconfirmed formula as the chart.
+  - Under the heading sits a small copy of the multiplier chart, which is not in the design. It sets the same period as the chart, so the example can be changed without scrolling back.
+    - The four presets are evenly spaced, and the bars are the chart's heights at 0.3. Reaching 3 years makes the 10× label jump with sparkles, as on the chart.
+    - The copy shows from 1024 px wide, where the heading stays in view, and only while the chart's own slider is off screen. Narrower screens don't show it.
 - **Layout below 1774 px.** The design covers desktop only, so the tablet and mobile layouts are an adaptation.

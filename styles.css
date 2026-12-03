@@ -950,7 +950,7 @@ summary:focus-visible {
 .multiplier {
   width: 1495px;
   max-width: calc(100% - 32px);
-  margin: 90px auto 0;
+  margin: 71px auto 0;
   overflow: hidden;
   border-radius: 56px;
   background: var(--soft);
@@ -1017,14 +1017,20 @@ summary:focus-visible {
   line-height: 28px;
 }
 
+/* The icon sits in the middle of the first 28 px line. */
 .note img {
   flex: none;
   width: 16px;
   height: 16px;
+  margin-top: 6px;
 }
 
 .note--center {
   align-items: center;
+}
+
+.note--center img {
+  margin-top: 0;
 }
 
 .note--dark {
@@ -1286,7 +1292,7 @@ summary:focus-visible {
 /* Lifecycle */
 
 .lifecycle {
-  margin-top: 71px;
+  margin-top: 127px;
 }
 
 .stages {
@@ -1398,7 +1404,7 @@ summary:focus-visible {
   align-items: flex-start;
   justify-content: space-between;
   gap: 24px;
-  margin-top: 129px;
+  margin-top: 118px;
 }
 
 .melting__art .art__stage {
@@ -1669,28 +1675,273 @@ summary:focus-visible {
   height: 28px;
 }
 
-/* Unlocking */
+/* Unlocking: the two cards of the design laid out as one timeline, with the heading on the left */
 
 .unlocking {
-  margin-top: 71px;
+  display: grid;
+  grid-template-columns: minmax(0, 346px) minmax(0, 768px);
+  gap: 64px;
+  align-items: start;
+  margin-top: 120px;
 }
 
-.unlocking__cards {
-  display: flex;
-  gap: 60px;
-  height: 785px;
-  margin-top: 56px;
+.unlocking .heading {
+  position: sticky;
+  top: 40px;
 }
 
-.panel {
+/*
+  The multiplier chart in miniature under the Unlocking heading (not in the design). It reuses the chart's slider,
+  period labels and sparkles, with the presets evenly spaced at 12.5%, 37.5%, 62.5% and 87.5%.
+*/
+.mini-chart {
+  margin-top: 40px;
+  padding: 24px;
+  border-radius: 32px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+  transition: opacity 0.3s ease, translate 0.3s ease, visibility 0s;
+}
+
+.mini-chart__head {
   display: flex;
-  flex: 1 1 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 28px;
+}
+
+.mini-chart__head b {
+  color: var(--blue);
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+.mini-chart__bars {
+  position: relative;
+  height: 128px;
+  margin-top: 16px;
+}
+
+.mini-bar {
+  position: absolute;
+  bottom: 0;
+  left: var(--pos);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+
+.mini-bar > span {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.mini-bar.is-selected > span {
+  color: var(--blue);
+}
+
+.mini-bar i {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  background: rgba(46, 48, 240, 0.07);
+  transition: background-color 0.2s ease;
+}
+
+.mini-bar:hover i {
+  background: rgba(46, 48, 240, 0.12);
+}
+
+.mini-bar i::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--fill, 0px);
+  border-radius: 8px;
+  background: var(--blue);
+  transition: height 0.2s ease, background-color 0.2s ease;
+}
+
+.mini-bar.is-full i::after {
+  background: rgba(46, 48, 240, var(--a));
+}
+
+.mini-bar.is-full.is-selected i::after {
+  background: var(--blue);
+}
+
+/* Reaching 3 years: the 10× label jumps and sparkles flash around it, as on the chart. */
+.mini-chart.is-celebrating .mini-bar[data-months="36"] > span {
+  animation: max-jump 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.chart__sparkle--small {
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+}
+
+.mini-chart .slider {
+  margin-top: 16px;
+}
+
+.mini-chart .slider__track {
+  right: 12.5%;
+}
+
+.mini-chart .slider__fill {
+  left: 12.5%;
+  width: calc(var(--x) - 12.5%);
+}
+
+.mini-chart .slider__input {
+  left: calc(12.5% - 12px);
+  width: calc(75% + 24px);
+}
+
+/* The card shows only while the chart's own slider is off screen (app.js sets .is-shown). */
+@media (min-width: 1024px) {
+  .mini-chart:not(.is-shown) {
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 12px;
+    transition: opacity 0.3s ease, translate 0.3s ease, visibility 0s linear 0.3s;
+  }
+}
+
+.unlocking__line {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unlocking__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding-left: 48px;
+}
+
+/* The line runs from each marker centre to the next one: the 40 px gap plus 14 px to the centre. */
+.unlocking__step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: -54px;
+  left: 11px;
+  width: 2px;
+  background: var(--violet);
+  opacity: 0.25;
+}
+
+.unlocking__step:first-child::before {
+  background: linear-gradient(var(--ink), var(--violet));
+}
+
+.unlocking__step:nth-last-child(2)::before {
+  background: linear-gradient(var(--violet) 80%, #002600);
+}
+
+.unlocking__marker {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  border: 6px solid #fff;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px rgba(35, 2, 77, 0.12);
+}
+
+.unlocking__step--unlocking .unlocking__marker {
+  background: var(--violet);
+}
+
+.unlocking__step--finished .unlocking__marker {
+  background: #002600;
+}
+
+/* Label 18/32 and value 20/28, as in the frame; the 1 px puts the value on the label's baseline. */
+.unlocking__value {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  color: var(--text);
+  font-size: 18px;
+  line-height: 32px;
+}
+
+.unlocking__value b {
+  padding-top: 1px;
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 28px;
+  white-space: nowrap;
+}
+
+.unlocking__amount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.unlocking__amount small {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.unlocking__branch {
+  display: flex;
   flex-direction: column;
   gap: 24px;
-  min-width: 0;
-  padding: 40px;
-  overflow: hidden;
-  border-radius: 40px;
+  padding: 32px;
+  border-radius: 32px;
+}
+
+.unlocking__branch .sample {
+  padding: 8px 24px;
+}
+
+.unlocking__notes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.unlocking__notes p {
+  margin: 0;
 }
 
 .panel__text {
@@ -1741,8 +1992,13 @@ summary:focus-visible {
   line-height: 28px;
 }
 
-.sample__row:last-child {
+.sample__row:last-child,
+.sample__row:has(+ .sample__row[hidden]) {
   border-bottom: 0;
+}
+
+.sample__row[hidden] {
+  display: none;
 }
 
 .sample__row span {
@@ -1794,17 +2050,10 @@ summary:focus-visible {
   height: 16px;
 }
 
-.panel__footnote {
-  margin: auto 0 0;
-  color: var(--text);
-  font-size: 14px;
-  line-height: 20px;
-}
-
 /* FAQ */
 
 .faq {
-  margin-top: 71px;
+  margin-top: 116px;
   padding: 140px 0 80px;
   background: var(--soft);
 }
@@ -2218,10 +2467,23 @@ summary:focus-visible {
     align-items: flex-start;
   }
 
-  .tokens,
-  .unlocking__cards {
+  .tokens {
     flex-direction: column;
     height: auto;
+  }
+
+  .unlocking {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .unlocking .heading {
+    position: static;
+  }
+
+  /* Without the sticky heading the copy would only repeat the chart above, so narrow screens don't show it. */
+  .mini-chart {
+    display: none;
   }
 
   .stages {
@@ -2235,8 +2497,7 @@ summary:focus-visible {
   }
 
   .token,
-  .stage,
-  .panel {
+  .stage {
     flex: none;
   }
 
@@ -2338,9 +2599,26 @@ summary:focus-visible {
     flex: none;
   }
 
-  .panel,
   .token {
     padding: 28px;
+  }
+
+  .unlocking__value {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .unlocking__value b {
+    white-space: normal;
+  }
+
+  .unlocking__amount {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .unlocking__branch {
+    padding: 24px 20px;
   }
 }
 
@@ -2403,6 +2681,7 @@ summary:focus-visible {
   }
 
   .chart.is-celebrating .bar[data-months="36"] .bar__value,
+  .mini-chart.is-celebrating .mini-bar[data-months="36"] > span,
   .faq__item[open] p,
   .melting__art [data-group],
   .melting__art .melt-pattern > img {

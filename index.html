@@ -8,7 +8,7 @@
       name="description"
       content="Lock AQUA to get ICE power. Use it to boost your liquidity rewards, vote for markets and shape the Aquarius DAO — all from a single lock."
     />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=2026-12-03-4" />
   </head>
   <body>
     <!-- Header (Figma 14534:14048) -->
@@ -281,135 +281,6 @@
         </div>
       </section>
 
-      <!-- Multiplier (Figma 14552:16263) -->
-      <section class="multiplier" aria-labelledby="multiplier-title">
-        <div class="multiplier__inner">
-          <div class="multiplier__copy">
-            <h2 class="h3" id="multiplier-title">The longer the unlock period, the more power</h2>
-            <p class="subtitle">
-              Pick any unlock period from 13 weeks to 3 years. Your multiplier grows smoothly from <b>1.75×</b> to
-              <b>10× </b>— the presets are just handy points on the curve.
-            </p>
-            <div class="formula">
-              <span class="chip">Locked AQUA</span>
-              <span class="formula__op">×</span>
-              <span class="chip">Multiplier</span>
-              <span class="formula__op">=</span>
-              <span class="chip chip--accent">ICE power</span>
-            </div>
-            <p class="note note--center">
-              <img src="./assets/img/icon-moreinfo.svg" alt="" width="16" height="16" />
-              <span>Staying Active longer doesn’t add power. To get more, extend your unlock period or add more AQUA.</span>
-            </p>
-            <p class="note note--center">
-              <img src="./assets/img/icon-moreinfo.svg" alt="" width="16" height="16" />
-              <span>Don’t mix them up: the 10× multiplier sets your ICE power. The liquidity boost from ICE is a separate number — up to 2.5×.</span>
-            </p>
-          </div>
-
-          <!--
-            Four bars as in the design. The slider moves by month from 3 months to 3 years; the bar after the selected period
-            fills up to the current value. Multiplier = 1 + 3 × years, which gives the design values 1.75×, 4×, 7× and 10×.
-          -->
-          <div class="chart" id="chart" data-months="12" style="--x:37.6181%">
-            <div class="chart__bars">
-              <div class="bar is-full" data-months="3" style="--pos:11.7202%;--a:0.25">
-                <span class="bar__value">1.75×</span>
-                <span class="bar__tube" style="height:80px">
-                  <span class="bar__fill" style="height:80px"></span>
-                  <span class="bar__live" aria-hidden="true"></span>
-                </span>
-              </div>
-              <div class="bar is-full is-selected" data-months="12" style="--pos:37.6181%;--a:0.40">
-                <span class="bar__value">4×</span>
-                <span class="bar__tube" style="height:144px">
-                  <span class="bar__fill" style="height:144px"></span>
-                  <span class="bar__live" aria-hidden="true"></span>
-                </span>
-              </div>
-              <div class="bar" data-months="24" style="--pos:62.5709%;--a:0.60">
-                <span class="bar__value">7×</span>
-                <span class="bar__tube" style="height:229px">
-                  <span class="bar__fill" style="height:0px"></span>
-                  <span class="bar__live" aria-hidden="true"></span>
-                </span>
-              </div>
-              <div class="bar" data-months="36" style="--pos:87.5236%;--a:0.80">
-                <span class="bar__max">Max</span>
-                <span class="bar__value">10×</span>
-                <span class="bar__tube" style="height:323px">
-                  <span class="bar__fill" style="height:0px"></span>
-                  <span class="bar__live" aria-hidden="true"></span>
-                </span>
-              </div>
-              <div class="chart__fx" aria-hidden="true"></div>
-            </div>
-
-            <div class="slider">
-              <span class="slider__track"></span>
-              <span class="slider__fill"></span>
-              <img class="slider__tick" data-months="3" src="./assets/img/tick-active.svg" alt="" style="--pos:11.7202%" />
-              <img class="slider__tick" data-months="12" src="./assets/img/tick-active.svg" alt="" style="--pos:37.6181%" />
-              <img class="slider__tick" data-months="24" src="./assets/img/tick-idle.svg" alt="" style="--pos:62.5709%" />
-              <img class="slider__tick" data-months="36" src="./assets/img/tick-idle.svg" alt="" style="--pos:87.5236%" />
-              <span class="slider__knob"><span></span></span>
-              <span class="slider__label">1y</span>
-              <input
-                class="slider__input"
-                type="range"
-                min="3"
-                max="36"
-                step="1"
-                value="12"
-                aria-label="Unlock period"
-                aria-valuetext="1 year, 4× multiplier"
-              />
-            </div>
-
-            <div class="chart__periods">
-              <button type="button" data-months="3" aria-pressed="false" style="--pos:11.7202%">3 months</button>
-              <button type="button" data-months="12" class="is-selected" aria-pressed="true" style="--pos:37.6181%">1 year</button>
-              <button type="button" data-months="24" aria-pressed="false" style="--pos:62.5709%">2 years</button>
-              <button type="button" data-months="36" aria-pressed="false" style="--pos:87.5236%">3 years</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Lifecycle (Figma 14589:17090) -->
-      <section class="container lifecycle" aria-labelledby="lifecycle-title">
-        <div class="heading">
-          <h2 class="h3" id="lifecycle-title">The lifecycle of a lock</h2>
-          <p class="subtitle">Every lock goes through the same stages. You decide when it moves from Active to Unlocking.</p>
-        </div>
-        <div class="stages">
-          <article class="card stage">
-            <span class="tag tag--active"><img src="./assets/img/dot-active.svg" alt="" width="6" height="6" />ACTIVE</span>
-            <h3>Frozen solid</h3>
-            <p>Your power is fixed. No countdown, no exit date, nothing to renew. You can add AQUA or extend your unlock period at any time.</p>
-          </article>
-          <span class="connector" aria-hidden="true"><img src="./assets/img/connector-swap.svg" alt="" width="16" height="16" /></span>
-          <article class="card stage">
-            <span class="tag tag--unlocking"><img src="./assets/img/dot-unlocking.svg" alt="" width="6" height="6" />UNLOCKING</span>
-            <h3>Melting</h3>
-            <p>Your exit date is set. Your ICE power melts gradually down to 1× your AQUA. Your AQUA stays locked until the exit date.</p>
-            <p class="stage__hint"><span aria-hidden="true">↺</span><span>You can make it Active&nbsp;again</span></p>
-          </article>
-          <span class="connector" aria-hidden="true"><img src="./assets/img/connector-arrow.svg" alt="" width="16" height="16" /></span>
-          <article class="card stage">
-            <span class="tag tag--finished"><img src="./assets/img/dot-finished.svg" alt="" width="6" height="6" />FINISHED</span>
-            <h3>Ready to withdraw</h3>
-            <p>Your AQUA is available. You keep 1× ICE power — including any delegation — until you withdraw.</p>
-          </article>
-          <span class="connector" aria-hidden="true"><img src="./assets/img/connector-arrow.svg" alt="" width="16" height="16" /></span>
-          <article class="card stage">
-            <span class="tag tag--withdrawn"><img src="./assets/img/dot-withdrawn.svg" alt="" width="6" height="6" />WITHDRAWN</span>
-            <h3>Back in your wallet</h3>
-            <p>All of your AQUA returns to your wallet. The remaining ICE power is removed and the lock is closed.</p>
-          </article>
-        </div>
-      </section>
-
       <!-- Melting (Figma 14555:16893) -->
       <section class="container melting" aria-labelledby="melting-title">
         <div class="art melting__art" data-art-width="608" data-art-height="634">
@@ -543,14 +414,209 @@
         </div>
       </section>
 
-      <!-- Unlocking on your terms (Figma 14590:17124) -->
+      <!-- Lifecycle (Figma 14589:17090) -->
+      <section class="container lifecycle" aria-labelledby="lifecycle-title">
+        <div class="heading">
+          <h2 class="h3" id="lifecycle-title">The lifecycle of a lock</h2>
+          <p class="subtitle">Every lock goes through the same stages. You decide when it moves from Active to Unlocking.</p>
+        </div>
+        <div class="stages">
+          <article class="card stage">
+            <span class="tag tag--active"><img src="./assets/img/dot-active.svg" alt="" width="6" height="6" />ACTIVE</span>
+            <h3>Frozen solid</h3>
+            <p>Your power is fixed. No countdown, no exit date, nothing to renew. You can add AQUA or extend your unlock period at any time.</p>
+          </article>
+          <span class="connector" aria-hidden="true"><img src="./assets/img/connector-swap.svg" alt="" width="16" height="16" /></span>
+          <article class="card stage">
+            <span class="tag tag--unlocking"><img src="./assets/img/dot-unlocking.svg" alt="" width="6" height="6" />UNLOCKING</span>
+            <h3>Melting</h3>
+            <p>Your exit date is set. Your ICE power melts gradually down to 1× your AQUA. Your AQUA stays locked until the exit date.</p>
+            <p class="stage__hint"><span aria-hidden="true">↺</span><span>You can make it Active&nbsp;again</span></p>
+          </article>
+          <span class="connector" aria-hidden="true"><img src="./assets/img/connector-arrow.svg" alt="" width="16" height="16" /></span>
+          <article class="card stage">
+            <span class="tag tag--finished"><img src="./assets/img/dot-finished.svg" alt="" width="6" height="6" />FINISHED</span>
+            <h3>Ready to withdraw</h3>
+            <p>Your AQUA is available. You keep 1× ICE power — including any delegation — until you withdraw.</p>
+          </article>
+          <span class="connector" aria-hidden="true"><img src="./assets/img/connector-arrow.svg" alt="" width="16" height="16" /></span>
+          <article class="card stage">
+            <span class="tag tag--withdrawn"><img src="./assets/img/dot-withdrawn.svg" alt="" width="6" height="6" />WITHDRAWN</span>
+            <h3>Back in your wallet</h3>
+            <p>All of your AQUA returns to your wallet. The remaining ICE power is removed and the lock is closed.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Multiplier (Figma 14552:16263) -->
+      <section class="multiplier" aria-labelledby="multiplier-title">
+        <div class="multiplier__inner">
+          <div class="multiplier__copy">
+            <h2 class="h3" id="multiplier-title">The longer the unlock period, the more power</h2>
+            <p class="subtitle">
+              Pick any unlock period from 13 weeks to 3 years. Your multiplier grows smoothly from <b>1.75×</b> to
+              <b>10× </b>— the presets are just handy points on the curve.
+            </p>
+            <div class="formula">
+              <span class="chip">Locked AQUA</span>
+              <span class="formula__op">×</span>
+              <span class="chip">Multiplier</span>
+              <span class="formula__op">=</span>
+              <span class="chip chip--accent">ICE power</span>
+            </div>
+            <p class="note note--center">
+              <img src="./assets/img/icon-moreinfo.svg" alt="" width="16" height="16" />
+              <span>Staying Active longer doesn’t add power. To get more, extend your unlock period or add more AQUA.</span>
+            </p>
+            <p class="note note--center">
+              <img src="./assets/img/icon-moreinfo.svg" alt="" width="16" height="16" />
+              <span>Don’t mix them up: the 10× multiplier sets your ICE power. The liquidity boost from ICE is a separate number — up to 2.5×.</span>
+            </p>
+          </div>
+
+          <!--
+            Four bars as in the design. The slider moves by month from 3 months to 3 years; the bar after the selected period
+            fills up to the current value. Multiplier = 1 + 3 × years, which gives the design values 1.75×, 4×, 7× and 10×.
+          -->
+          <div class="chart" id="chart" data-months="12" style="--x:37.6181%">
+            <div class="chart__bars">
+              <div class="bar is-full" data-months="3" style="--pos:11.7202%;--a:0.25">
+                <span class="bar__value">1.75×</span>
+                <span class="bar__tube" style="height:80px">
+                  <span class="bar__fill" style="height:80px"></span>
+                  <span class="bar__live" aria-hidden="true"></span>
+                </span>
+              </div>
+              <div class="bar is-full is-selected" data-months="12" style="--pos:37.6181%;--a:0.40">
+                <span class="bar__value">4×</span>
+                <span class="bar__tube" style="height:144px">
+                  <span class="bar__fill" style="height:144px"></span>
+                  <span class="bar__live" aria-hidden="true"></span>
+                </span>
+              </div>
+              <div class="bar" data-months="24" style="--pos:62.5709%;--a:0.60">
+                <span class="bar__value">7×</span>
+                <span class="bar__tube" style="height:229px">
+                  <span class="bar__fill" style="height:0px"></span>
+                  <span class="bar__live" aria-hidden="true"></span>
+                </span>
+              </div>
+              <div class="bar" data-months="36" style="--pos:87.5236%;--a:0.80">
+                <span class="bar__max">Max</span>
+                <span class="bar__value">10×</span>
+                <span class="bar__tube" style="height:323px">
+                  <span class="bar__fill" style="height:0px"></span>
+                  <span class="bar__live" aria-hidden="true"></span>
+                </span>
+              </div>
+              <div class="chart__fx" aria-hidden="true"></div>
+            </div>
+
+            <div class="slider">
+              <span class="slider__track"></span>
+              <span class="slider__fill"></span>
+              <img class="slider__tick" data-months="3" src="./assets/img/tick-active.svg" alt="" style="--pos:11.7202%" />
+              <img class="slider__tick" data-months="12" src="./assets/img/tick-active.svg" alt="" style="--pos:37.6181%" />
+              <img class="slider__tick" data-months="24" src="./assets/img/tick-idle.svg" alt="" style="--pos:62.5709%" />
+              <img class="slider__tick" data-months="36" src="./assets/img/tick-idle.svg" alt="" style="--pos:87.5236%" />
+              <span class="slider__knob"><span></span></span>
+              <span class="slider__label">1y</span>
+              <input
+                class="slider__input"
+                type="range"
+                min="3"
+                max="36"
+                step="1"
+                value="12"
+                aria-label="Unlock period"
+                aria-valuetext="1 year, 4× multiplier"
+              />
+            </div>
+
+            <div class="chart__periods">
+              <button type="button" data-months="3" aria-pressed="false" style="--pos:11.7202%">3 months</button>
+              <button type="button" data-months="12" class="is-selected" aria-pressed="true" style="--pos:37.6181%">1 year</button>
+              <button type="button" data-months="24" aria-pressed="false" style="--pos:62.5709%">2 years</button>
+              <button type="button" data-months="36" aria-pressed="false" style="--pos:87.5236%">3 years</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--
+        Unlocking on your terms (Figma 14657:5374): the heading on the left, the timeline on the right.
+        The data-example values follow the period picked on the multiplier chart (app.js); the markup holds the 1-year case.
+      -->
       <section class="container unlocking" aria-labelledby="unlocking-title">
         <div class="heading">
           <h2 class="h3" id="unlocking-title">Unlocking on your terms</h2>
           <p class="subtitle">Leave when you decide to — and change your mind if plans change.</p>
+
+          <!--
+            The multiplier chart in miniature, which is not in the design. It sets the same period as the chart (app.js),
+            so the example in the timeline can be changed from here. It shows from 1024 px wide, once the chart's own slider
+            has scrolled off screen. The four presets are evenly spaced, and the bars are the chart's heights at 0.3.
+          -->
+          <div class="mini-chart" id="mini-chart" style="--x:37.5%" hidden>
+            <p class="mini-chart__head"><span>Unlock period</span><b class="mini-chart__value">4×</b></p>
+            <div class="mini-chart__bars" aria-hidden="true">
+              <button type="button" tabindex="-1" class="mini-bar is-full" data-months="3" style="--pos:12.5%;--a:0.25;--fill:24px">
+                <span>1.75×</span><i style="height:24px"></i>
+              </button>
+              <button type="button" tabindex="-1" class="mini-bar is-full is-selected" data-months="12" style="--pos:37.5%;--a:0.40;--fill:43px">
+                <span>4×</span><i style="height:43px"></i>
+              </button>
+              <button type="button" tabindex="-1" class="mini-bar" data-months="24" style="--pos:62.5%;--a:0.60;--fill:0px">
+                <span>7×</span><i style="height:69px"></i>
+              </button>
+              <button type="button" tabindex="-1" class="mini-bar" data-months="36" style="--pos:87.5%;--a:0.80;--fill:0px">
+                <span>10×</span><i style="height:97px"></i>
+              </button>
+              <div class="chart__fx"></div>
+            </div>
+            <div class="slider">
+              <span class="slider__track"></span>
+              <span class="slider__fill"></span>
+              <img class="slider__tick" data-months="3" src="./assets/img/tick-active.svg" alt="" style="--pos:12.5%" />
+              <img class="slider__tick" data-months="12" src="./assets/img/tick-active.svg" alt="" style="--pos:37.5%" />
+              <img class="slider__tick" data-months="24" src="./assets/img/tick-idle.svg" alt="" style="--pos:62.5%" />
+              <img class="slider__tick" data-months="36" src="./assets/img/tick-idle.svg" alt="" style="--pos:87.5%" />
+              <span class="slider__knob"><span></span></span>
+              <span class="slider__label">1y</span>
+              <input
+                class="slider__input"
+                type="range"
+                min="3"
+                max="36"
+                step="1"
+                value="12"
+                aria-label="Unlock period for the example"
+                aria-valuetext="1 year, 4× multiplier"
+              />
+            </div>
+            <div class="chart__periods">
+              <button type="button" data-months="3" aria-pressed="false" style="--pos:12.5%">3 months</button>
+              <button type="button" data-months="12" class="is-selected" aria-pressed="true" style="--pos:37.5%">1 year</button>
+              <button type="button" data-months="24" aria-pressed="false" style="--pos:62.5%">2 years</button>
+              <button type="button" data-months="36" aria-pressed="false" style="--pos:87.5%">3 years</button>
+            </div>
+          </div>
         </div>
-        <div class="unlocking__cards">
-          <article class="card panel">
+        <ol class="unlocking__line">
+          <li class="unlocking__step">
+            <span class="unlocking__marker" aria-hidden="true"></span>
+            <span class="tag tag--active"><img src="./assets/img/dot-active.svg" alt="" width="6" height="6" />ACTIVE</span>
+            <div class="panel__text">
+              <h3>Keep AQUA locked</h3>
+              <p>No end date and no countdown. Your power stays the same until you decide to unlock.</p>
+            </div>
+            <p class="unlocking__value">
+              <span>Your ICE power</span>
+              <span class="unlocking__amount"><b data-example="power">4,000</b><small data-example="caption">For example, 1,000 AQUA · 1-year unlock period</small></span>
+            </p>
+          </li>
+          <li class="unlocking__step unlocking__step--unlocking">
+            <span class="unlocking__marker" aria-hidden="true"></span>
             <span class="tag tag--unlocking"><img src="./assets/img/dot-unlocking.svg" alt="" width="6" height="6" />UNLOCKING</span>
             <div class="panel__text">
               <h3>Start unlocking</h3>
@@ -559,47 +625,48 @@
                 the countdown starts and your ICE power begins to melt.
               </p>
             </div>
-            <div class="sample">
-              <p class="sample__label">Example · 1,000 AQUA · 1-year unlock period</p>
-              <div class="sample__row"><span>Active</span><b>4,000</b></div>
-              <div class="sample__row"><span>6 months into unlocking</span><b>2,500</b></div>
-              <div class="sample__row"><span>Exit date</span><b>1,000 · AQUA ready</b></div>
+          </li>
+          <li class="unlocking__step unlocking__step--unlocking">
+            <span class="unlocking__marker" aria-hidden="true"></span>
+            <p class="unlocking__value"><span data-example="into">6 months into unlocking</span><b data-example="into-power">2,500</b></p>
+            <div class="card unlocking__branch">
+              <span class="tag tag--active"><img src="./assets/img/dot-active.svg" alt="" width="6" height="6" />ACTIVE</span>
+              <div class="panel__text">
+                <h3>Changed your mind? Make it Active again.</h3>
+                <p>
+                  You can stop unlocking at any time before the exit date. Your lock goes back to Active, and your power stops
+                  melting.
+                </p>
+              </div>
+              <ul class="rules">
+                <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>Pick a new unlock period</b> at least as long as the time left on your countdown (minimum 13 weeks).</span></li>
+                <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>Your earliest exit stays the same or moves later.</b> This can’t be used to exit sooner.</span></li>
+                <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>Melted power doesn’t come back on its own.</b> Choose a longer unlock period to raise it again.</span></li>
+                <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>Add AQUA at the same time,</b> if you like.</span></li>
+                <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>No cooldown.</b> You can start unlocking again right away.</span></li>
+              </ul>
+              <div class="sample">
+                <div class="sample__row"><span data-example="again-short">Active again with 6 months</span><b data-example="again-short-result">2,500 · same exit date</b></div>
+                <div class="sample__row" data-example="again-full-row"><span data-example="again-full">Active again with 1 year</span><b data-example="again-full-result">4,000 · exit 6 months later</b></div>
+              </div>
             </div>
+          </li>
+          <li class="unlocking__step unlocking__step--finished">
+            <span class="unlocking__marker" aria-hidden="true"></span>
+            <p class="unlocking__value"><span>Exit date</span><b>1,000 · AQUA ready</b></p>
             <p class="note note--dark">
               <img src="./assets/img/icon-moreinfo.svg" alt="" width="16" height="16" />
               <span>You can’t withdraw early or withdraw part of a lock — your AQUA is available on the exit date.</span>
             </p>
-            <p class="panel__footnote">
-              Exit dates are rounded up to the next Monday 00:00 UTC, so your unlock period may run a few days longer —
-              with slightly more power at the start.
-            </p>
-          </article>
-          <article class="card panel">
-            <span class="tag tag--active"><img src="./assets/img/dot-active.svg" alt="" width="6" height="6" />ACTIVE</span>
-            <div class="panel__text">
-              <h3>Changed your mind? Make it Active again.</h3>
+            <div class="unlocking__notes">
               <p>
-                You can stop unlocking at any time before the exit date. Your lock goes back to Active, and your power stops
-                melting.
+                Exit dates are rounded up to the next Monday 00:00 UTC, so your unlock period may run a few days longer — with
+                slightly more power at the start.
               </p>
+              <p>Once the exit date has passed, a lock can’t be made Active again. Withdraw your AQUA and create a new lock.</p>
             </div>
-            <ul class="rules">
-              <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>Pick a new unlock period</b> at least as long as the time left on your countdown (minimum 13 weeks).</span></li>
-              <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>Your earliest exit stays the same or moves later.</b> This can’t be used to exit sooner.</span></li>
-              <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>Melted power doesn’t come back on its own.</b> Choose a longer unlock period to raise it again.</span></li>
-              <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>Add AQUA at the same time,</b> if you like.</span></li>
-              <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>No cooldown.</b> You can start unlocking again right away.</span></li>
-            </ul>
-            <div class="sample">
-              <p class="sample__label">Example · 6 months into unlocking, power is 2,500</p>
-              <div class="sample__row"><span>Active again with 6 months</span><b>2,500 · same exit date</b></div>
-              <div class="sample__row"><span>Active again with 1 year</span><b>4,000 · exit 6 months later</b></div>
-            </div>
-            <p class="panel__footnote panel__footnote--tight">
-              Once the exit date has passed, a lock can’t be made Active again. Withdraw your AQUA and create a new lock.
-            </p>
-          </article>
-        </div>
+          </li>
+        </ol>
       </section>
 
       <!-- FAQ (Figma 14596:17218) -->
@@ -717,6 +784,6 @@
       </div>
     </footer>
 
-    <script src="./app.js"></script>
+    <script src="./app.js?v=2026-12-03-4"></script>
   </body>
 </html>
