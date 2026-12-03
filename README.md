@@ -41,6 +41,7 @@ Then open http://localhost:8000.
   - Multiplier: "13 weeks (about 3 months)";
   - Unlocking: the examples of making the lock Active again start with "If you start unlocking again right away:", since an Active lock has no exit date;
   - Unlocking: the exit step has a FINISHED tag and reads "Exit date · AQUA ready to withdraw" with "1,000 (1×)", and the Monday footnote is reworded.
+- **Stage labels.** Active, Unlocking and Finished follow the labels of the locker app ([frame 13837:9895](https://www.figma.com/design/tFeGbTpnHIa54nv7GfGvrK/%E2%99%92-Interfaces---Aqua?node-id=13837-9895)): a 16 px icon instead of the dot, 4/8 padding, no letter spacing, and dark text on Unlocking. The `ICE Landing/Stage Tag` component in Figma was changed the same way, so every frame that uses it shows the new labels. Withdrawn is not in the locker app's set and keeps the dot.
 - **Links.** These links are `#` placeholders until the targets are confirmed:
   - header navigation, Dashboard and account;
   - Discord, Telegram and Docs;

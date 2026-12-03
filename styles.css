@@ -1342,23 +1342,23 @@ summary:focus-visible {
   flex: none;
 }
 
+/* Stage labels as in the locker app: a 16 px icon, 4/8 padding and no letter spacing. */
 .tag {
   display: inline-flex;
   align-self: flex-start;
   align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
+  gap: 4px;
+  padding: 4px 8px;
   border-radius: 38px;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.48px;
   line-height: 20px;
   white-space: nowrap;
 }
 
 .tag img {
-  width: 6px;
-  height: 6px;
+  width: 16px;
+  height: 16px;
 }
 
 .tag--active {
@@ -1368,7 +1368,7 @@ summary:focus-visible {
 
 .tag--unlocking {
   background: rgba(135, 42, 176, 0.1);
-  color: var(--violet);
+  color: var(--ink);
 }
 
 .tag--finished {
@@ -1376,9 +1376,18 @@ summary:focus-visible {
   color: #002600;
 }
 
+/* Withdrawn is not in the locker app's set, so it keeps the earlier dot style. */
 .tag--withdrawn {
+  gap: 6px;
+  padding: 4px 12px;
   background: #f0f0f3;
   color: var(--text);
+  letter-spacing: 0.48px;
+}
+
+.tag--withdrawn img {
+  width: 6px;
+  height: 6px;
 }
 
 .connector {
