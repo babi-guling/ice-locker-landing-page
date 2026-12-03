@@ -57,6 +57,7 @@ Then open http://localhost:8000.
 - **Unlocking on your terms.** A timeline with four steps: Active, Start unlocking, 6 months into unlocking, Exit date. The heading sits on the left and stays in view while the timeline scrolls; the sticky heading is not in the design.
   - The Active step reuses the text of step 3 in How it works. The example caption sits under the 4,000 value.
   - Making the lock Active again is a branch at the 6-month step, and the footnotes sit at the exit date.
+  - The 6-month step is a moment inside Unlocking, not a stage. It has a smaller hollow ring on the line and the caption "About halfway through, for example". Neither is in the original frame, only in the updated copy.
   - The example follows the period picked on the multiplier chart. The markup holds the 1-year case, which the chart starts on, so the page first shows the values from the design.
   - For another period, the example takes 1,000 AQUA × the multiplier and the middle step goes halfway, in whole months. Power at that step is the multiplier for the time left, as in the 1-year example (2,500 after 6 months).
   - The first row shows making the lock Active again with the time left (at least 3 months) and the second with the full period. With 3 months both rows would match, so only one is shown.

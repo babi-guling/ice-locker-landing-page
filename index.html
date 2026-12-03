@@ -8,7 +8,7 @@
       name="description"
       content="Lock AQUA to get ICE power. Use it to boost your liquidity rewards, vote for markets and shape the Aquarius DAO — all from a single lock."
     />
-    <link rel="stylesheet" href="./styles.css?v=2026-12-03-6" />
+    <link rel="stylesheet" href="./styles.css?v=2026-12-03-7" />
   </head>
   <body>
     <!-- Header (Figma 14534:14048) -->
@@ -626,9 +626,13 @@
               </p>
             </div>
           </li>
-          <li class="unlocking__step unlocking__step--unlocking">
+          <!-- A moment inside Unlocking, not a stage: a smaller ring on the line and a caption. Not in the design. -->
+          <li class="unlocking__step unlocking__step--unlocking unlocking__step--point">
             <span class="unlocking__marker" aria-hidden="true"></span>
-            <p class="unlocking__value"><span data-example="into">6 months into unlocking</span><b data-example="into-power">2,500</b></p>
+            <p class="unlocking__value">
+              <span class="unlocking__point"><span data-example="into">6 months into unlocking</span><small>About halfway through, for example</small></span>
+              <b data-example="into-power">2,500</b>
+            </p>
             <div class="card unlocking__branch">
               <span class="tag tag--active"><img src="./assets/img/dot-active.svg" alt="" width="6" height="6" />ACTIVE</span>
               <div class="panel__text">
@@ -796,6 +800,6 @@
       </div>
     </footer>
 
-    <script src="./app.js?v=2026-12-03-6"></script>
+    <script src="./app.js?v=2026-12-03-7"></script>
   </body>
 </html>

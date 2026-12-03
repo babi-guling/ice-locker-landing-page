@@ -1886,6 +1886,27 @@ summary:focus-visible {
   background: #002600;
 }
 
+/* A moment inside Unlocking rather than a stage: a smaller ring with the same centre (12, 14). */
+.unlocking__step--point .unlocking__marker {
+  top: 7px;
+  left: 5px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--violet);
+  background: #fff;
+  box-shadow: none;
+}
+
+.unlocking__point {
+  display: flex;
+  flex-direction: column;
+}
+
+.unlocking__point small {
+  font-size: 14px;
+  line-height: 20px;
+}
+
 /* Label 18/32 and value 20/28, as in the frame; the 1 px puts the value on the label's baseline. */
 .unlocking__value {
   display: flex;
