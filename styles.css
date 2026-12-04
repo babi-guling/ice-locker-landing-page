@@ -627,28 +627,9 @@ summary:focus-visible {
   height: 50.6px;
 }
 
-.stat__icons {
-  position: absolute;
-  top: 36px;
-  left: 40px;
-  width: 84.45px;
-  height: 50px;
-}
-
-.stat__icons img {
-  position: absolute;
-  top: 0;
-}
-
-.stat__icons-ice {
-  left: 39px;
-  width: 45.455px;
-  height: 50px;
-}
-
-.stat__icons-aqua {
-  left: 0;
-  width: 50px;
+/* Three ICE hexagons fanned out, the front one with a holder: the number counts wallets, not tokens. */
+.stat__icon--wallets {
+  width: 77.4546px;
   height: 50px;
 }
 
@@ -878,10 +859,10 @@ summary:focus-visible {
   line-height: 28px;
 }
 
+/* The cards follow the updated copy: they grow with their text and have no "In the example" box. */
 .tokens {
   display: flex;
   gap: 40px;
-  height: 418px;
   margin-top: 56px;
 }
 
@@ -896,7 +877,23 @@ summary:focus-visible {
   border-radius: 40px;
 }
 
+/* The icon and the token name in one row, with a line under them. */
+.token__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 23px;
+  border-bottom: 1px solid #e8e8ed;
+}
+
+.token__head h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+}
+
 .token__icon {
+  flex: none;
   width: 48px;
   height: 48px;
   margin: 4.5px 0;
@@ -909,11 +906,6 @@ summary:focus-visible {
   line-height: 28px;
 }
 
-.token__text h3 {
-  margin: 0;
-  font-size: 20px;
-}
-
 .token__text p {
   margin: 0;
   color: var(--text);
@@ -921,32 +913,36 @@ summary:focus-visible {
 }
 
 .token__text .token__role {
-  color: var(--violet);
+  color: var(--ink);
+  font-size: 18px;
   font-weight: 700;
 }
 
-.token__value {
-  display: flex;
+/* The link to the token's section on aqua.network: the violet link of the FAQ on a light violet button. */
+.token__link {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
+  align-self: flex-start;
   gap: 8px;
   margin-top: auto;
-  padding: 12px 16px;
-  overflow: hidden;
-  border-radius: 16px;
-  background: var(--soft);
-  white-space: nowrap;
-}
-
-.token__value span {
-  color: var(--text);
-  font-size: 14px;
-  line-height: 20px;
-}
-
-.token__value strong {
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: rgba(135, 42, 176, 0.05);
+  color: var(--violet);
   font-size: 16px;
   line-height: 28px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.token__link:hover {
+  background: rgba(135, 42, 176, 0.1);
+}
+
+.token__link img {
+  width: 16px;
+  height: 16px;
+  rotate: 180deg;
 }
 
 /* Multiplier */
@@ -960,12 +956,16 @@ summary:focus-visible {
   background: var(--soft);
 }
 
+/*
+  626 px tall as in the design; on narrower screens the copy wraps more and the block grows, with the chart in the middle.
+  The side padding shrinks from the design's 138 and 131 px to 48 px below 1376 px, so the formula stays on one line.
+*/
 .multiplier__inner {
   display: flex;
   justify-content: space-between;
   gap: 40px;
-  height: 712px;
-  padding: 101px 131px 0 138px;
+  min-height: 626px;
+  padding: 78px clamp(48px, 50vw - 550px, 131px) 81px clamp(48px, 50vw - 550px, 138px);
 }
 
 .multiplier__copy {
@@ -974,18 +974,23 @@ summary:focus-visible {
   flex-direction: column;
   gap: 24px;
   min-width: 0;
-  margin-top: 15px;
+  margin-top: 38px;
 }
 
 .multiplier .h3 {
   max-width: none;
 }
 
+/* The formula sits on a white card that takes its width. */
 .formula {
   display: flex;
   flex-wrap: wrap;
+  align-self: flex-start;
   align-items: center;
   gap: 12px;
+  padding: 24px;
+  border-radius: 31px;
+  background: #fff;
 }
 
 .chip {
@@ -1019,6 +1024,8 @@ summary:focus-visible {
   color: var(--text);
   font-size: 16px;
   line-height: 28px;
+  /* Keeps a single short word off the last line where the browser supports it. */
+  text-wrap: pretty;
 }
 
 /* The icon sits in the middle of the first 28 px line. */
@@ -1037,6 +1044,17 @@ summary:focus-visible {
   margin-top: 0;
 }
 
+/* A 44 px badge in place of the 16 px icon. */
+.note img.note__badge {
+  width: 44px;
+  height: 44px;
+}
+
+.note b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
 .note--dark {
   color: var(--ink);
 }
@@ -1047,17 +1065,20 @@ summary:focus-visible {
   The bar after the selected period fills up to the current value (.is-partial).
 */
 
+/* The 16 px at the bottom keeps the chart at the design's place (78 px from the top) when it is centred in the block. */
 .chart {
   --x: 37.6181%;
   position: relative;
   flex: none;
+  align-self: center;
   width: 529px;
   max-width: 100%;
+  padding-bottom: 16px;
 }
 
 .chart__bars {
   position: relative;
-  height: 391px;
+  height: 342px;
 }
 
 .bar {
@@ -1145,7 +1166,7 @@ summary:focus-visible {
 .slider {
   position: relative;
   height: 45px;
-  margin-top: 26px;
+  margin-top: 36px;
   cursor: pointer;
   touch-action: none;
 }
@@ -2720,11 +2741,6 @@ summary:focus-visible {
 
   .sample__row b {
     text-align: left;
-    white-space: normal;
-  }
-
-  .token__value {
-    flex-wrap: wrap;
     white-space: normal;
   }
 }

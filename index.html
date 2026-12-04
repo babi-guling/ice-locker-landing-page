@@ -8,7 +8,7 @@
       name="description"
       content="Lock AQUA to get ICE power. Use it to boost your liquidity rewards, vote for markets and shape the Aquarius DAO — all from a single lock."
     />
-    <link rel="stylesheet" href="./styles.css?v=2026-12-03-9" />
+    <link rel="stylesheet" href="./styles.css?v=2026-12-04" />
   </head>
   <body>
     <!-- Header (Figma 14534:14048) -->
@@ -165,10 +165,8 @@
         </div>
         <div class="stat">
           <img class="stat__bg" src="./assets/img/stat-card-366.svg" alt="" />
-          <span class="stat__icons">
-            <img class="stat__icons-ice" src="./assets/img/stat-ice-small.svg" alt="" width="45" height="50" />
-            <img class="stat__icons-aqua" src="./assets/img/token-aqua.svg" alt="" width="50" height="50" />
-          </span>
+          <!-- A fan of ICE tokens with a holder in front (not in the original frame; drawn in the updated copy). -->
+          <img class="stat__icon stat__icon--wallets" src="./assets/img/stat-wallets.svg" alt="" width="77" height="50" />
           <p class="stat__value">6,395</p>
           <p class="stat__label">Wallets with ICE</p>
         </div>
@@ -182,7 +180,7 @@
             <span class="step__num">1</span>
             <div class="step__text">
               <h3>Lock AQUA</h3>
-              <p>Choose how much AQUA to lock and pick an unlock period — anywhere from 13 weeks to 3 years.</p>
+              <p>Choose how much AQUA to lock and pick an unlock period — anywhere from 3 months to 3 years.</p>
             </div>
           </li>
           <li class="step">
@@ -253,33 +251,43 @@
           </div>
         </div>
 
+        <!--
+          The cards follow the updated copy: the icon and name share a row, and each card links to its section
+          on aqua.network instead of showing the "In the example" value (not in the original frame).
+        -->
         <div class="tokens">
           <article class="card token">
-            <img class="token__icon" src="./assets/img/token-ice.svg" alt="" width="48" height="48" />
-            <div class="token__text">
+            <div class="token__head">
+              <img class="token__icon" src="./assets/img/token-ice.svg" alt="" width="48" height="48" />
               <h3>ICE</h3>
+            </div>
+            <div class="token__text">
               <p class="token__role">Liquidity rewards boost</p>
               <p>Boosts your eligible liquidity rewards by up to 2.5×, depending on your share of ICE and your pool positions.</p>
             </div>
-            <div class="token__value"><span>In the example</span><strong>4,000 ICE</strong></div>
+            <a class="token__link" href="https://aqua.network/pools/" target="_blank" rel="noopener">Browse pools <img src="./assets/img/arrow-right.svg" alt="" width="16" height="16" /></a>
           </article>
           <article class="card token">
-            <img class="token__icon" src="./assets/img/token-upvoteice.svg" alt="" width="48" height="48" />
-            <div class="token__text">
+            <div class="token__head">
+              <img class="token__icon" src="./assets/img/token-upvoteice.svg" alt="" width="48" height="48" />
               <h3>upvoteICE</h3>
+            </div>
+            <div class="token__text">
               <p class="token__role">Market voting power</p>
               <p>Vote for markets to direct where AQUA liquidity rewards go. Voting can also earn you Voting Incentives.</p>
             </div>
-            <div class="token__value"><span>In the example</span><strong>4,000 upvoteICE</strong></div>
+            <a class="token__link" href="https://aqua.network/vote/" target="_blank" rel="noopener">Vote for markets <img src="./assets/img/arrow-right.svg" alt="" width="16" height="16" /></a>
           </article>
           <article class="card token">
-            <img class="token__icon" src="./assets/img/token-governice.svg" alt="" width="48" height="48" />
-            <div class="token__text">
+            <div class="token__head">
+              <img class="token__icon" src="./assets/img/token-governice.svg" alt="" width="48" height="48" />
               <h3>governICE</h3>
-              <p class="token__role">DAO voting power</p>
-              <p>Vote on protocol decisions, treasury and asset proposals.</p>
             </div>
-            <div class="token__value"><span>In the example</span><strong>4,000 governICE</strong></div>
+            <div class="token__text">
+              <p class="token__role">DAO voting power</p>
+              <p>Vote on DAO proposals: protocol changes and which assets are eligible for AQUA rewards.</p>
+            </div>
+            <a class="token__link" href="https://aqua.network/governance/" target="_blank" rel="noopener">See proposals <img src="./assets/img/arrow-right.svg" alt="" width="16" height="16" /></a>
           </article>
         </div>
       </section>
@@ -460,8 +468,8 @@
           <div class="multiplier__copy">
             <h2 class="h3" id="multiplier-title">The longer the unlock period, the more power</h2>
             <p class="subtitle">
-              Pick any unlock period from 13 weeks (about 3 months) to 3 years. Your multiplier grows smoothly from <b>1.75×</b> to
-              <b>10× </b>— the presets are just handy points on the curve.
+              Pick any unlock period from 3 months to 3 years. Your multiplier grows smoothly from <b>1.75×</b> to
+              <b>10×</b>.
             </p>
             <div class="formula">
               <span class="chip">Locked AQUA</span>
@@ -471,12 +479,9 @@
               <span class="chip chip--accent">ICE power</span>
             </div>
             <p class="note note--center">
-              <img src="./assets/img/icon-moreinfo.svg" alt="" width="16" height="16" />
-              <span>Staying Active longer doesn’t add power. To get more, extend your unlock period or add more AQUA.</span>
-            </p>
-            <p class="note note--center">
-              <img src="./assets/img/icon-moreinfo.svg" alt="" width="16" height="16" />
-              <span>Don’t mix them up: the 10× multiplier sets your ICE power. The liquidity boost from ICE is a separate number — up to 2.5×.</span>
+              <!-- A lightning badge instead of the info icon (not in the original frame; drawn in the updated copy). -->
+              <img class="note__badge" src="./assets/img/note-power.svg" alt="" width="44" height="44" />
+              <span><b>Want more power later?</b><br />Extend your unlock period, add AQUA or open another lock&nbsp;— at any time.</span>
             </p>
           </div>
 
@@ -502,7 +507,7 @@
               </div>
               <div class="bar" data-months="24" style="--pos:62.5709%;--a:0.60">
                 <span class="bar__value">7×</span>
-                <span class="bar__tube" style="height:229px">
+                <span class="bar__tube" style="height:197px">
                   <span class="bar__fill" style="height:0px"></span>
                   <span class="bar__live" aria-hidden="true"></span>
                 </span>
@@ -510,7 +515,7 @@
               <div class="bar" data-months="36" style="--pos:87.5236%;--a:0.80">
                 <span class="bar__max">Max</span>
                 <span class="bar__value">10×</span>
-                <span class="bar__tube" style="height:323px">
+                <span class="bar__tube" style="height:274px">
                   <span class="bar__fill" style="height:0px"></span>
                   <span class="bar__live" aria-hidden="true"></span>
                 </span>
@@ -556,7 +561,7 @@
       <section class="container unlocking" aria-labelledby="unlocking-title">
         <div class="heading">
           <h2 class="h3" id="unlocking-title">Unlocking on your terms</h2>
-          <p class="subtitle">Leave when you decide to — and change your mind if plans change.</p>
+          <p class="subtitle">Start unlocking when you’re ready, and make the lock Active again if plans change.</p>
 
           <!--
             The multiplier chart in miniature, which is not in the design. It sets the same period as the chart (app.js),
@@ -649,7 +654,7 @@
                 </p>
               </div>
               <ul class="rules">
-                <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>Pick a new unlock period</b> at least as long as the time left on your countdown (minimum 13 weeks).</span></li>
+                <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>Pick a new unlock period</b> at least as long as the time left on your countdown (minimum 3 months).</span></li>
                 <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>Your earliest exit stays the same or moves later.</b> This can’t be used to exit sooner.</span></li>
                 <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>Melted power doesn’t come back on its own.</b> Choose a longer unlock period to raise it again.</span></li>
                 <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>Add AQUA at the same time,</b> if you like.</span></li>
@@ -710,7 +715,7 @@
             <details class="faq__item">
               <summary>How long can I lock AQUA?</summary>
               <p>
-                As long as you like — a lock has no end date. What you pick is the unlock period, from 13 weeks to 3 years: how
+                As long as you like — a lock has no end date. What you pick is the unlock period, from 3 months to 3 years: how
                 long it takes to get your AQUA back after you press Start unlocking.
               </p>
             </details>
@@ -806,6 +811,6 @@
       </div>
     </footer>
 
-    <script src="./app.js?v=2026-12-03-9"></script>
+    <script src="./app.js?v=2026-12-04"></script>
   </body>
 </html>

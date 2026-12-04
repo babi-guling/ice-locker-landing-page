@@ -166,7 +166,7 @@
   if (!chart) return;
 
   const PRESETS = [3, 12, 24, 36];
-  const HEIGHTS = { 3: 80, 12: 144, 24: 229, 36: 323 }; // bar heights in the design, px
+  const HEIGHTS = { 3: 80, 12: 144, 24: 197, 36: 274 }; // bar heights in the updated copy of the design, px
   const CENTRES = { 3: 62, 12: 199, 24: 331, 36: 463 }; // bar centres on the 529 px design chart
   const CHART_WIDTH = 529;
   // The mini chart under the Unlocking heading: the presets evenly spaced (% of its width), the bars at 0.3 of the chart.
@@ -219,7 +219,7 @@
   const example = {};
   document.querySelectorAll("[data-example]").forEach((el) => (example[el.dataset.example] = el));
   const AQUA = 1000;
-  const MIN_PERIOD = 3; // 13 weeks, the shortest unlock period
+  const MIN_PERIOD = 3; // 3 months, the shortest unlock period
   const power = (months) => (AQUA * multiplier(months)).toLocaleString("en-US");
   // "1-year unlock period" for whole years, as in the design; "unlock period of 1 year 6 months" otherwise,
   // in the same words as the rows below.
@@ -231,7 +231,7 @@
 
     const into = Math.floor(months / 2); // halfway, in whole months
     const left = months - into;
-    // A new period can't be shorter than the time left, or than 13 weeks.
+    // A new period can't be shorter than the time left, or than 3 months.
     const again = Math.max(left, MIN_PERIOD);
     // Active again at `into` and unlocking right away moves the exit from `months` to `into + period`.
     const exit = (period) => {
