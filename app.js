@@ -213,15 +213,15 @@
     return parts.join(" ");
   };
 
-  // The Unlocking timeline tells its example for the period picked here: 1,000 AQUA, halfway through
-  // unlocking, then making the lock Active again. While unlocking, power follows the same multiplier
-  // for the time left, as in the design's 1-year example (4,000, then 2,500 after 6 months).
+  // The Unlocking timeline tells its example for the period picked here: 1,000 AQUA, then halfway through
+  // unlocking. While unlocking, power follows the same multiplier for the time left, as in the design's
+  // 1-year example (4,000, then 2,500 after 6 months).
   const example = {};
   document.querySelectorAll("[data-example]").forEach((el) => (example[el.dataset.example] = el));
   const AQUA = 1000;
   const power = (months) => (AQUA * multiplier(months)).toLocaleString("en-US");
   // "1-year unlock period" for whole years, as in the design; "unlock period of 1 year 6 months" otherwise,
-  // in the same words as the rows below.
+  // in the same words as the step halfway through unlocking.
   const periodPhrase = (months) =>
     months % 12 ? `unlock period of ${longPeriod(months)}` : `${months / 12}-year unlock period`;
 
@@ -229,23 +229,12 @@
     if (!example.power) return;
 
     const into = Math.floor(months / 2); // halfway, in whole months
-    // Making the lock Active again freezes the countdown: the time left becomes the unlock period.
     const left = months - into;
-    // Active again at `into` and unlocking right away moves the exit from `months` to `into + period`.
-    const exit = (period) => {
-      const shift = into + period - months;
-      return shift ? `exit ${longPeriod(shift)} later` : "same exit date";
-    };
 
     example.power.textContent = power(months);
     example.caption.textContent = `For example, 1,000 AQUA · ${periodPhrase(months)}`;
     example.into.textContent = `${longPeriod(into)} into unlocking`;
     example["into-power"].textContent = power(left);
-    example["again-short"].textContent = `Active again with the ${longPeriod(left)} left`;
-    example["again-short-result"].textContent = `${power(left)} · ${exit(left)}`;
-    // While a lock is Active, its unlock period can be extended; the second row extends it back to the full period.
-    example["again-full"].textContent = `Active again, extended to ${longPeriod(months)}`;
-    example["again-full-result"].textContent = `${power(months)} · ${exit(months)}`;
   }
 
   const bars = [...chart.querySelectorAll(".bar")];

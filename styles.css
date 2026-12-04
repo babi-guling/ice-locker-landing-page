@@ -1987,10 +1987,6 @@ summary:focus-visible {
   border-radius: 32px;
 }
 
-.unlocking__branch .sample {
-  padding: 8px 24px;
-}
-
 .unlocking__notes {
   display: flex;
   flex-direction: column;
@@ -2021,64 +2017,6 @@ summary:focus-visible {
   margin: 0;
   color: var(--text);
   font-size: 16px;
-}
-
-.sample {
-  display: flex;
-  flex-direction: column;
-  padding: 24px;
-  overflow: hidden;
-  border-radius: 24px;
-  background: var(--soft);
-}
-
-.sample__label {
-  margin: 0;
-  color: var(--violet);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  line-height: 20px;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-/* The condition the exit dates in the rows below depend on. */
-.sample__note {
-  margin: 12px 0 0;
-  color: var(--text);
-  font-size: 14px;
-  line-height: 20px;
-}
-
-.sample__row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid rgba(35, 2, 77, 0.08);
-  font-size: 16px;
-  line-height: 28px;
-}
-
-.sample__row:last-child,
-.sample__row:has(+ .sample__row[hidden]) {
-  border-bottom: 0;
-}
-
-.sample__row[hidden] {
-  display: none;
-}
-
-.sample__row span {
-  flex: 1 1 0;
-  min-width: 0;
-  color: var(--text);
-}
-
-.sample__row b {
-  text-align: right;
-  white-space: nowrap;
 }
 
 .rules {
@@ -2726,23 +2664,6 @@ summary:focus-visible {
     align-items: center;
   }
 
-  .sample__label {
-    white-space: normal;
-  }
-
-  .sample__row {
-    flex-wrap: wrap;
-    gap: 4px 16px;
-  }
-
-  .sample__row span {
-    flex: 1 1 auto;
-  }
-
-  .sample__row b {
-    text-align: left;
-    white-space: normal;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
