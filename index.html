@@ -655,7 +655,7 @@
               </div>
               <ul class="rules">
                 <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>Your countdown freezes.</b> The time left becomes your new unlock period.</span></li>
-                <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>Your earliest exit stays the same or moves later.</b> This can’t be used to exit sooner.</span></li>
+                <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>You can’t withdraw sooner.</b> If you start unlocking again, your new exit date will be the same as before or later.</span></li>
                 <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>Melted power doesn’t come back on its own.</b> Extend your unlock period to raise it again.</span></li>
                 <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>Add AQUA at the same time,</b> if you like.</span></li>
                 <li><span class="rules__check"><img src="./assets/img/icon-accept.svg" alt="" width="16" height="16" /></span><span><b>No cooldown.</b> You can start unlocking again right away.</span></li>
@@ -696,8 +696,8 @@
 
           <!--
             Only the first answer exists in the Figma file. Answers marked data-source="page" reuse sentences
-            from other sections of the same design; the others were written for the FAQ and approved.
-            Items marked data-todo have no answer yet and stay hidden until they get one.
+            from other sections of the same design; the others were written for the FAQ from the team's notes.
+            The item marked data-todo has no answer yet and stays hidden until it gets one.
           -->
           <div class="faq__list">
             <details class="faq__item" open>
@@ -736,13 +736,13 @@
                 can make it Active again and add AQUA in the same step.
               </p>
             </details>
-            <details class="faq__item" data-todo hidden>
+            <details class="faq__item">
               <summary>Can I shorten my unlock period?</summary>
-              <p class="faq__todo">Answer coming soon.</p>
+              <p>No. While a lock is Active, its unlock period can only get longer. Making a lock Active again doesn’t bring your exit date closer either.</p>
             </details>
-            <details class="faq__item" data-todo hidden>
+            <details class="faq__item">
               <summary>Can I have multiple locks?</summary>
-              <p class="faq__todo">Answer coming soon.</p>
+              <p>Yes. Each lock is a separate position with its own amount, stages and unlock period. Locks aren’t merged automatically.</p>
             </details>
             <details class="faq__item" data-source="page">
               <summary>Can I buy, sell or transfer ICE?</summary>
@@ -756,13 +756,13 @@
               <summary>How does the ICE boost work?</summary>
               <p>ICE boosts your eligible liquidity rewards by up to 2.5×, depending on your share of ICE and your pool positions.</p>
             </details>
-            <details class="faq__item" data-todo hidden>
+            <details class="faq__item">
               <summary>Can I delegate my ICE?</summary>
-              <p class="faq__todo">Answer coming soon.</p>
+              <p>You can delegate your voting power: upvoteICE and governICE, for market voting and DAO voting. The liquidity rewards boost from ICE stays with you and can’t be delegated.</p>
             </details>
-            <details class="faq__item" data-todo hidden>
+            <details class="faq__item">
               <summary>What happens to locks I created before?</summary>
-              <p class="faq__todo">Answer coming soon.</p>
+              <p>They don’t necessarily follow the stages described on this page. A lock from the earlier locker can keep the rules it was created with: a fixed unlock date, ICE that melts toward 1× as that date gets closer, and AQUA you can claim on that date.</p>
             </details>
             <details class="faq__item" data-todo hidden>
               <summary>How are the lock rules enforced?</summary>
@@ -776,8 +776,8 @@
       <section class="container cta" aria-labelledby="cta-title">
         <div class="cta__block">
           <div class="cta__text">
-            <h2 class="h3 cta__title" id="cta-title">Ready to freeze?</h2>
-            <p>Lock AQUA, get ICE power, and decide when to leave.</p>
+            <h2 class="h3 cta__title" id="cta-title">Ready to lock AQUA?</h2>
+            <p>Lock AQUA, get ICE power, and choose when to start melting.</p>
           </div>
           <a class="cta__button" href="https://aqua.network/locker">Lock AQUA</a>
         </div>
